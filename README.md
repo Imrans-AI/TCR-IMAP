@@ -1,4 +1,4 @@
-# TCR-IMAP: A Dual-Encoder Cross-Attention Model for TCR–MHC Platform Contact Map Prediction
+# TCR-IMAP: Homology-Controlled Prediction of TCR–MHC Interface Contact Maps from Sequence
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -9,9 +9,9 @@ complete TCR-residue × MHC-residue contact map of the class I α1/α2 platform 
 sequence alone, together with the frozen benchmark and homology-controlled evaluation it was
 measured under.
 
-> **TCR-IMAP: A Dual-Encoder Cross-Attention Model for TCR–MHC Platform Contact Map Prediction**
+> **TCR-IMAP: Homology-Controlled Prediction of TCR–MHC Interface Contact Maps from Sequence**
 > Muhammad Imran, Waqar Ali, Syed Mansoor Jan, Muhammad Rizwan, Adil Farooq, Wanwan Huang\*, Dongqing Wei\*
-> Submitted to *Journal of Chemical Information and Modeling*, manuscript ID **ci-2026-04054n**.
+> Manuscript in preparation; not currently under submission.
 > \*Corresponding authors.
 
 ![TCR-IMAP: sequence input, contact prediction, and homology-controlled evaluation](figures/main/TOC_graphic.png)
@@ -321,12 +321,11 @@ If you use this code or the benchmark, please cite the manuscript and the archiv
 
 ```bibtex
 @article{imran2026tcrimap,
-  title   = {{TCR-IMAP}: A Dual-Encoder Cross-Attention Model for {TCR--MHC} Platform Contact Map Prediction},
+  title   = {{TCR-IMAP}: Homology-Controlled Prediction of {TCR--MHC} Interface Contact Maps from Sequence},
   author  = {Imran, Muhammad and Ali, Waqar and Jan, Syed Mansoor and Rizwan, Muhammad
              and Farooq, Adil and Huang, Wanwan and Wei, Dongqing},
-  journal = {Journal of Chemical Information and Modeling},
   year    = {2026},
-  note    = {Submitted; manuscript ID ci-2026-04054n}
+  note    = {Manuscript in preparation}
 }
 
 @software{imran2026tcrimap_archive,
@@ -371,8 +370,6 @@ authors [dqwei@sjtu.edu.cn] and [hww@hunau.edu.cn].
 
 ### Funding and acknowledgments
 
-D.W. is supported by the National Key R&D Program of China (2024YFA1306400 and 2023YFE0199200), the
-National Natural Science Foundation of China (32570803 and 32030063), and the Intergovernmental
-International Scientific and Technological Innovation Cooperation Program. W.H. is supported by the
-National Natural Science Foundation of China (62403194). The computations were performed in part at
-Pengcheng Laboratory and the Center for High-Performance Computing, Shanghai Jiao Tong University.
+This work was supported by the National Key R&D Program of China (2024YFA1306400). The
+computations were performed in part at Pengcheng Laboratory and the Center for High-Performance
+Computing, Shanghai Jiao Tong University.

@@ -4,10 +4,10 @@
 # NOT filled with placeholders. The Zenodo record is published and its DOIs are recorded below.
 cff-version: 1.2.0
 message: >-
-  This software and data package accompanies a manuscript that is being submitted for
-  publication. Please cite the manuscript once it is available, and cite this package by its
+  This software and data package accompanies a manuscript in preparation. Please cite the
+  manuscript once it is available, and cite this package by its
   concept DOI, 10.5281/zenodo.23940090, which always resolves to the most recent version.
-title: "TCR-IMAP: A Dual-Encoder Cross-Attention Model for TCR-MHC Platform Contact Map Prediction"
+title: "TCR-IMAP: Homology-Controlled Prediction of TCR-MHC Interface Contact Maps from Sequence"
 doi: "10.5281/zenodo.23940090"
 date-released: "2026-11-04"
 identifiers:

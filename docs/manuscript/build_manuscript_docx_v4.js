@@ -275,6 +275,8 @@ const REFS = [
   "Rajeshwar T., R.; Demerdash, O. N. A.; Smith, J. C. TCR-H: Explainable Machine Learning Prediction of T-Cell Receptor Epitope Binding on Unseen Datasets. *Front. Immunol.* **2024**, *15*, 1426173. DOI: 10.3389/fimmu.2024.1426173.",
   "Dens, C.; Laukens, K.; Bittremieux, W.; Meysman, P. The Pitfalls of Negative Data Bias for the T-Cell Epitope Specificity Challenge. *Nat. Mach. Intell.* **2023**, *5*, 1060–1062. DOI: 10.1038/s42256-023-00727-0.",
   "Nielsen, M.; Eugster, A.; Jensen, M. F.; Goel, M.; Tiffeau-Mayer, A.; Pelissier, A.; Valkiers, S.; Rodriguez Martinez, M.; Meynard-Piganeau, B.; Greiff, V.; Mora, T.; Walczak, A. M.; Croce, G.; Moreno, D. L.; Gfeller, D.; Meysman, P.; Barton, J. Lessons Learned from the IMMREP23 TCR-Epitope Prediction Challenge. *ImmunoInformatics* **2024**, *16*, 100045. DOI: 10.1016/j.immuno.2024.100045.",
+  "Lu, Y.; Wang, Y.; Xu, M.; Xie, B.; Yang, Y.; Xu, H.; Suo, S. Assessment of Computational Methods in Predicting TCR–Epitope Binding Recognition. *Nat. Methods* **2026**, *23*, 248–259. DOI: 10.1038/s41592-025-02910-0.",
+  "Drost, F.; Chernysheva, A.; Albahah, M.; Kocher, K.; Schober, K.; Schubert, B. Benchmarking of T Cell Receptor-Epitope Predictors with ePytope-TCR. *Cell Genomics* **2025**, *5*, 100946. DOI: 10.1016/j.xgen.2025.100946.",
   "Weber, A.; Pélissier, A.; Rodríguez Martínez, M. T-Cell Receptor Binding Prediction: A Machine Learning Revolution. *ImmunoInformatics* **2024**, *15*, 100040. DOI: 10.1016/j.immuno.2024.100040.",
   "Whalen, S.; Schreiber, J.; Noble, W. S.; Pollard, K. S. Navigating the Pitfalls of Applying Machine Learning in Genomics. *Nat. Rev. Genet.* **2022**, *23*, 169–181. DOI: 10.1038/s41576-021-00434-9.",
   "Kapoor, S.; Narayanan, A. Leakage and the Reproducibility Crisis in Machine-Learning-Based Science. *Patterns* **2023**, *4*, 100804. DOI: 10.1016/j.patter.2023.100804.",
@@ -305,6 +307,8 @@ const REFS = [
   "Knapp, B.; Ospina, L.; Deane, C. M. Avoiding False Positive Conclusions in Molecular Simulation: The Importance of Replicas. *J. Chem. Theory Comput.* **2018**, *14*, 6127–6138. DOI: 10.1021/acs.jctc.8b00391.",
   "Gowers, R. J.; Linke, M.; Barnoud, J.; Reddy, T. J. E.; Melo, M. N.; Seyler, S. L.; Domański, J.; Dotson, D. L.; Buchoux, S.; Kenney, I. M.; Beckstein, O. MDAnalysis: A Python Package for the Rapid Analysis of Molecular Dynamics Simulations. In *Proceedings of the 15th Python in Science Conference*; Austin, TX, July 11–17, 2016; pp 98–105. DOI: 10.25080/Majora-629e541a-00e.",
   "Shrake, A.; Rupley, J. A. Environment and Exposure to Solvent of Protein Atoms. Lysozyme and Insulin. *J. Mol. Biol.* **1973**, *79*, 351–371. DOI: 10.1016/0022-2836(73)90011-9.",
+  "Zhou, Z.; Chen, J.; Lin, S.; Hong, L.; Wei, D.-Q.; Xiong, Y. GRATCR: Epitope-Specific T Cell Receptor Sequence Generation with Data-Efficient Pre-Trained Models. *IEEE J. Biomed. Health Inform.* **2025**, *29*, 2271–2283. DOI: 10.1109/JBHI.2024.3514089.",
+  "Wang, R.; Chen, J.; Tan, H.; Lin, S.; Wang, K.; Sun, H.; Wang, H.; Liu, F.; Ma, B.; Xiong, Y. A Conditional Generative Framework for the Discovery of TCR Sequences against Peptide-MHC Complexes. *IEEE J. Biomed. Health Inform.* **2026**, in press. DOI: 10.1109/JBHI.2026.3762553.",
 ];
 
 const refParagraphs = REFS.map((r, i) => new Paragraph({
@@ -328,7 +332,7 @@ const body = [];
 /* ---- title block ---- */
 body.push(new Paragraph({
   children: [new TextRun({
-    text: "TCR-IMAP: A Dual-Encoder Cross-Attention Model for TCR\u2013MHC Platform Contact Map Prediction",
+    text: "TCR-IMAP: Homology-Controlled Prediction of TCR\u2013MHC Interface Contact Maps from Sequence",
     font: FONT, size: 34, bold: true,
   })],
   alignment: AlignmentType.CENTER,
@@ -409,21 +413,23 @@ body.push(new Paragraph({
 body.push(H1("Abstract"));
 body.push(P(
 "Recognition of a peptide\u2013MHC complex by a T-cell receptor (TCR) is mediated by a defined set of residue\u2013residue "
-+ "contacts at the interface. These contacts are resolved by crystallography, which covers only a small "
-+ "fraction of the receptor repertoire, motivating their prediction from sequence. Here we introduce TCR-IMAP, a "
-+ "dual-encoder cross-attention model that predicts the contact map between TCR residues and the MHC class I "
-+ "\u03b11/\u03b12 platform from amino-acid identities alone: separate Transformer encoders represent the TCR and MHC "
-+ "residues, cross-attention with the TCR as "
-+ "queries couples them, and a bilinear head with a learned positional term yields a probability per candidate pair. "
-+ "A per-residue variant matches the output format of published residue-level predictors. On a curated benchmark of "
-+ "TCR\u2013peptide\u2013MHC class I structures evaluated under five protocols frozen in advance, TCR-IMAP exceeded a within-fold pair-frequency prior and the reimplemented "
-+ "TEIM-Res on the pairwise task under tcr70, and led the reimplemented Struct-TCS on the per-residue task at both contact cutoffs on the structures their datasets share. The framework also quantifies how much apparent performance "
-+ "belongs to the evaluation: restricting train/test similarity reduced that advantage by roughly an order "
++ "contacts at the interface, which crystallography resolves for only a small fraction of the receptor repertoire, "
++ "motivating their prediction from sequence. However, structural datasets of "
++ "TCR\u2013pMHC complexes consist largely of families of near-identical receptors, and published evaluations of "
++ "sequence-based TCR\u2013MHC contact prediction hold out unseen receptor sequences without controlling how similar "
++ "those receptors are to the ones seen in training, so reported accuracy may reflect the "
++ "evaluation as much as the method. Here we introduce TCR-IMAP, a sequence-based deep learning model that predicts "
++ "the contact map between TCR residues and the MHC class I \u03b11/\u03b12 platform from amino-acid identities alone, "
++ "together with a benchmark of 174 curated structures and five partitioning "
++ "protocols fixed before any result was produced. "
++ "A per-residue variant matches the output format of published residue-level predictors. "
++ "On this benchmark, TCR-IMAP exceeded a within-fold pair-frequency prior and the reimplemented "
++ "TEIM-Res on the pairwise task under tcr70, and led the reimplemented Struct-TCS on the per-residue task at both contact cutoffs on their shared structures. "
++ "Restricting train/test similarity reduced that advantage by roughly an order "
 + "of magnitude, a decline a training-size-matched control does not explain. The predeclared primary comparison, TCR-IMAP against Struct-TCS on the per-residue task under tcr70, was unresolved at this "
-+ "sample size; the pairwise results above are secondary. TCR-IMAP, together with the frozen protocols, the characterized benchmark and "
-+ "the frequency-prior baselines, offers a basis for prioritizing interface residue pairs for structural and mutational "
++ "sample size; the pairwise results above are secondary. Together these offer a basis for prioritizing interface residue pairs for structural and mutational "
 + "study, and for comparing sequence-based contact predictors on common ground."));
-body.push(P("**Keywords:** T-cell receptor; MHC class I; immunoinformatics; contact map prediction; protein–protein interface; sequence-based prediction; cross-attention; deep learning; homology partitioning; benchmark dataset."));
+body.push(P("**Index Terms:** T cell receptor, major histocompatibility complex, contact map prediction, homology-controlled evaluation, protein interface prediction, deep learning."));
 
 body.push(H1("1. Introduction"));
 body.push(P(
@@ -452,18 +458,22 @@ body.push(P(
 + "and interface-level predictors have followed: TEIM predicts residue-level interaction patterns for "
 + "TCR\u2013epitope pairs [[25]], EPACT couples contrastive pretraining with structural fine-tuning and recovers "
 + "interchain distance matrices and contact residues [[26]], and Struct-TCS and Seq-TCS predict contact sites within "
-+ "TCR\u2013pMHC complexes [[27]]."));
++ "TCR\u2013pMHC complexes [[27]]. The structural datasets on which such predictors are trained and tested, however, "
++ "consist largely of families of near-identical receptors."));
 body.push(P(
-"Establishing how well any of these performs is difficult, because the data on which they are evaluated are not "
-+ "independent samples. Structures are deposited in families: the same receptor is re-solved with altered peptides, "
+"Establishing how well any of these performs is therefore difficult, because the data on which they are evaluated "
++ "are not independent samples. Structures are deposited in families: the same receptor is re-solved with altered peptides, "
 + "with engineered mutations and in different crystal forms, so a randomly drawn test complex usually has a "
 + "near-identical counterpart in the training set. The consequences are documented in the adjacent task of "
 + "TCR\u2013epitope specificity prediction, where models that perform well on seen epitopes approach random "
 + "performance on unseen ones [[28,29,30,31]], where negative-set construction alone has been shown to carry much of "
 + "the reported signal [[32]], and where the IMMREP23 community challenge traced part of the measured performance to "
-+ "the construction of the test data rather than to the methods [[33]]. The same failure mode is general to machine "
++ "the construction of the test data rather than to the methods [[33]]. Recent independent benchmarks of "
++ "specificity predictors have since made evaluation design an object of study in its own right, reporting that "
++ "the source of the negative examples substantially affects measured accuracy and that performance on unseen "
++ "epitopes remains the limiting case [[34,35]]. The same failure mode is general to machine "
 + "learning in biology, and redundancy-aware partitioning together with explicit reporting of train/test similarity "
-+ "are long-standing recommendations [[34,35,36,37,38]]."));
++ "are long-standing recommendations [[36,37,38,39,40]]."));
 body.push(P(
 "For TCR\u2013MHC contact prediction specifically, the question has not been asked. The principal comparator for "
 + "this task was evaluated on 94 structures under single train/test partitions, with contact-site splits as small as "
@@ -472,21 +482,29 @@ body.push(P(
 + "criterion leaves individual loop sequences shared between training and test. Reported accuracy is therefore a "
 + "joint property of the method and the partitioning scheme, and the two have not been separated."));
 body.push(P(
-"This study separates them. We assembled 174 TCR\u2013pMHC class I structures with human MHC class I, defined contacts from the "
-+ "crystal structures, and fixed a structurally defined MHC candidate window on the \u03b11/\u03b12 platform before "
-+ "any model was trained. We then developed TCR-IMAP, a dual-encoder cross-attention model that predicts the "
-+ "contact map between TCR residues and the MHC class I \u03b11/\u03b12 platform from amino-acid identities alone, "
-+ "together with a per-residue variant "
-+ "for comparison with published residue-level predictors, and froze five partitioning protocols, four of them orderable by how much "
-+ "train/test similarity they permit, with a declared primary metric, protocol and comparison. Four analyses then measure how much of the "
+"Two gaps therefore remain. First, evaluations of sequence-based TCR\u2013MHC contact prediction hold out unseen "
++ "receptor sequences without controlling how similar those receptors are to the ones seen in training, so it is "
++ "not known how much of the reported accuracy would hold for receptors unlike any seen "
++ "before. Second, there is no common benchmark for the task: the published interface "
++ "predictors address different residue subsets, from CDR3\u03b2\u2013epitope interaction patterns [[25]] to contact "
++ "sites within the complete complex [[27]], on different structure sets and partitions, so their reported "
++ "accuracies cannot be set against one another."));
+body.push(P(
+"In response, this study introduces a homology-controlled benchmark for TCR\u2013MHC contact prediction and "
++ "TCR-IMAP, a sequence-based model evaluated on it. We assembled 174 TCR\u2013pMHC class I structures with human "
++ "MHC class I, defined contacts from the crystal structures, and fixed a structurally defined MHC candidate window "
++ "on the \u03b11/\u03b12 platform before any model was trained. We froze five partitioning protocols, four of them "
++ "orderable by how much train/test similarity they permit, with a declared primary metric, protocol and "
++ "comparison, and measured every method against within-fold frequency priors, with uncertainty estimated over TCR "
++ "clusters. TCR-IMAP predicts the contact map between TCR residues and the MHC class I \u03b11/\u03b12 platform "
++ "from amino-acid identities alone, and a per-residue variant allows comparison with published residue-level "
++ "predictors. Four analyses then measure how much of the "
 + "apparent performance belongs to the evaluation rather than to the model: an identity-threshold sweep over the "
 + "training set, a correction of the validation split used for model selection, a docking-angle regression evaluated "
 + "under grouped partitions, and a comparison of method ordering under the comparator\u2019s own single-split "
 + "design. A molecular dynamics case study then asks whether high-scoring residue pairs that are non-contacts in the "
-+ "crystal structure form transient contacts in solution. This study therefore introduces TCR-IMAP for "
-+ "TCR\u2013MHC contact map prediction and characterizes it under homology-controlled protocols fixed in advance, "
-+ "and releases the evaluation framework alongside the method: the frozen partitions, the within-fold "
-+ "frequency priors and the cluster-level uncertainty estimates."));
++ "crystal structure form transient contacts in solution. The frozen partitions, the within-fold frequency priors "
++ "and the cluster-level uncertainty estimates are released together with the model."));
 
 body.push(...figure(FIG1, "Figure 1",
 "Structural benchmark and sequence-based contact prediction with TCR-IMAP. (A) The benchmark and the evaluation "
@@ -531,13 +549,13 @@ body.push(P(
 + "class I and a human MHC heavy chain), leaving 275 rows, which were deduplicated by PDB entry to give 175 "
 + "complexes. One complex, 6UZ1, was excluded on structural-scope grounds: it is a noncanonical single-chain A6 "
 + "variant whose contacts with MHC lie predominantly in the α3 domain (17 of its 31 contacts with resolved MHC "
-+ "residues), outside the α1/α2 platform analyzed here [[39]]. The primary set therefore comprised 174 "
++ "residues), outside the α1/α2 platform analyzed here [[41]]. The primary set therefore comprised 174 "
 + "complexes. MHC allele annotations were obtained by regular-expression parsing of the free-text compound field of "
 + "the STCRDab summary, which is why only 66 of the 175 indexed complexes carry one; this limits two of the "
 + "evaluation protocols (Section 2.3)."));
 body.push(P(
 "Contacts were defined from the crystal structures alone. Standard residues and heavy atoms were used, with the "
-+ "default alternate location as parsed by Biopython [[40]]. For a TCR residue *i* and an MHC residue *j* the "
++ "default alternate location as parsed by Biopython [[42]]. For a TCR residue *i* and an MHC residue *j* the "
 + "interresidue distance was taken as the minimum over their heavy atoms,"));
 body.push(EQ([
   msubsup("d", "ij", "min"), mr(" = "),
@@ -557,7 +575,7 @@ body.push(P(
 body.push(H2("2.2. MHC candidate window and residue representation"));
 body.push(P(
 "MHC residues were restricted to a fixed, structurally defined window on the α1/α2 platform: IMGT positions "
-+ "50–90 (α1) and 1050–1090 (α2) of the heavy chain [[41]]. The window was defined from IMGT domain "
++ "50–90 (α1) and 1050–1090 (α2) of the heavy chain [[43]]. The window was defined from IMGT domain "
 + "positions and not from observed contact frequencies; results obtained under an earlier, outcome-informed "
 + "28-position candidate set are retained in Supporting Figure S7 to document that correction. Every residue "
 + "occupying a window position in any complex "
@@ -566,7 +584,7 @@ body.push(P(
 + "computed over the full 182-position α1/α2 G-domain to quantify what the window omits: the window captured "
 + "5,281 of the 5,294 G-domain contacts (99.75 %). The α3 domain and β2-microglobulin were outside the scope "
 + "of the contact task. For the descriptive footprint analysis, each G-domain position was assigned a "
-+ "secondary-structure region from DSSP [[42]]: α1 or α2 helix when the majority code across structures was H, "
++ "secondary-structure region from DSSP [[44]]: α1 or α2 helix when the majority code across structures was H, "
 + "G or I, β-sheet floor when it was E or B, and other G-domain otherwise, each call requiring at least 30 "
 + "structures resolving the position and a majority fraction above 0.5."));
 body.push(P(
@@ -592,7 +610,7 @@ body.push(P(
 + "CDR segments in the order CDR1α, CDR2α, CDR3α, CDR1β, CDR2β, CDR3β over IMGT positions "
 + "27–38, 56–65 and 105–124, with one residue per IMGT position. Similarity between strings *a* and *b* "
 + "was the normalized indel similarity computed by Levenshtein.ratio, an edit-distance measure of the kind used "
-+ "to cluster TCR repertoires [[43]],"));
++ "to cluster TCR repertoires [[45]],"));
 body.push(EQ([
   mr("r(a, b) = "),
   new MathFraction({
@@ -603,7 +621,7 @@ body.push(EQ([
 body.push(P(
 "where *n*_{a} and *n*_{b} are the lengths of the two strings and *d*_{I} is the indel distance, the minimum number of insertions and deletions transforming one string into the other, so that a substitution costs two. This is an edit-distance similarity rather than gap-free alignment "
 + "identity. Complexes were clustered by single linkage at ratios of 0.70, 0.80 and 0.90, following the "
-+ "homology-partitioning principle recommended for biological sequence data [[38]], giving 69, 82 and 89 "
++ "homology-partitioning principle recommended for biological sequence data [[40]], giving 69, 82 and 89 "
 + "clusters. Five partitioning protocols were frozen before any model was trained under them and were never "
 + "regenerated, with the composition of every fold given in Supporting Table S4: random (five folds of "
 + "complexes; 174 complexes evaluated), allele (five folds of MHC alleles; 64), "
@@ -649,7 +667,7 @@ body.push(P(
 "TCR-IMAP is a dual-encoder network with cross-attention that predicts a full TCR-row × MHC-column contact map "
 + "from sequence. TCR tokens were embedded (*d* = 128) and summed with a learned segment embedding over the six CDR "
 + "segments and a learned positional embedding per row, then encoded by a two-layer pre-norm Transformer encoder "
-+ "(8 heads, feed-forward width 256, dropout 0.2) [[44]]. MHC tokens were embedded with their own token and "
++ "(8 heads, feed-forward width 256, dropout 0.2) [[46]]. MHC tokens were embedded with their own token and "
 + "positional embeddings and encoded by a one-layer pre-norm Transformer of the same width. Each attention operation "
 + "is the scaled dot-product form"));
 body.push(EQ([
@@ -693,7 +711,7 @@ body.push(P(
 body.push(H2("2.6. Training"));
 body.push(P(
 "Models were trained full-batch for a fixed 400 epochs with AdamW (learning rate 10^{−3}, weight decay 0.01) and "
-+ "gradient-norm clipping at 1.0 [[45,46]]. The loss was a class-weighted binary cross-entropy averaged over the set "
++ "gradient-norm clipping at 1.0 [[47,48]]. The loss was a class-weighted binary cross-entropy averaged over the set "
 + "*R* of resolved pairs,"));
 body.push(EQ([
   mr("ℒ = − "),
@@ -837,7 +855,7 @@ body.push(P(
 body.push(H2("2.10. Metrics and statistical analysis"));
 body.push(P(
 "For each test complex, the area under the precision–recall curve was computed over its resolved candidate pairs "
-+ "(pairwise task) or resolved TCR rows (per-residue task) as the average precision [[47]],"));
++ "(pairwise task) or resolved TCR rows (per-residue task) as the average precision [[49]],"));
 body.push(EQ([
   msub("AP", "c"), mr(" = "),
   new MathSum({ children: [
@@ -851,7 +869,7 @@ body.push(EQ([
 body.push(P(
 "where *P*_{n} and *R*_{n} are precision and recall at the *n*-th threshold, *C* is the set of evaluated complexes "
 + "and *N*_{C} its size. Complexes with no positive or no negative resolved candidate were undefined and omitted from that "
-+ "comparison. The primary metric was the per-complex macro-AUPRC; per-complex ROC AUC was recorded as secondary, since the two summaries answer different questions about a ranking [[48]]. "
++ "comparison. The primary metric was the per-complex macro-AUPRC; per-complex ROC AUC was recorded as secondary, since the two summaries answer different questions about a ranking [[50]]. "
 + "Per-complex AUPRC correlates with a complex's number of contacts and is therefore not a measure of difficulty, so "
 + "statements about which complexes are easier or harder are based on paired differences between methods. The primary "
 + "metric, the primary protocol (tcr70) and the primary comparison (TCR-IMAP versus Struct-TCS on the per-residue "
@@ -859,7 +877,7 @@ body.push(P(
 body.push(P(
 "Complexes are not independent, since complexes sharing a TCR cluster are correlated; no test was computed by "
 + "treating the 174 complexes as independent observations. Uncertainty for every comparison between two methods was "
-+ "estimated from the paired per-complex differences by a pooled cluster bootstrap over the 69 clusters [[49]]: "
++ "estimated from the paired per-complex differences by a pooled cluster bootstrap over the 69 clusters [[51]]: "
 + "clusters were resampled with replacement, all complexes of each drawn cluster were pooled, and the difference of "
 + "the two methods' complex-level means was recomputed,"));
 body.push(EQ([
@@ -889,7 +907,7 @@ body.push(P(
 + "0.0001–0.0002 for the pairwise comparison with the pair-frequency prior, 0.077–0.088 for the per-residue "
 + "comparison with Struct-TCS and 0.53–0.56 for the per-residue comparison with the position prior, so no "
 + "comparison crosses the two-sided 0.05 level across these seeds. The eight ablations were corrected by the Holm "
-+ "step-down procedure [[50]]; Bonferroni-simultaneous 99.375 % intervals were taken from the same resampled "
++ "step-down procedure [[52]]; Bonferroni-simultaneous 99.375 % intervals were taken from the same resampled "
 + "differences. Other comparisons are reported unadjusted, as secondary to the predeclared primary comparison. "
 + "Throughout, “significant” denotes the stated test at a two-sided level of 0.05."));
 body.push(P(
@@ -927,18 +945,18 @@ body.push(P(
 + "construct). The selected systems were 5YXN and 3VXS (high difference) and 7N1F and 8EO8 (low difference), at "
 + "1.80–2.39 Å resolution. Each system contained the MHC heavy chain, β2-microglobulin, the peptide and "
 + "the TCR α and β chains as resolved; crystallographic waters, cryoprotectants, buffer ions and additives "
-+ "were removed. Systems were prepared with CHARMM-GUI Solution Builder [[51,52]] using the CHARMM36m force field "
-+ "[[53]] and the CHARMM-modified TIP3P water model [[54]] in a cubic box with a 10 Å buffer, neutralized at "
++ "were removed. Systems were prepared with CHARMM-GUI Solution Builder [[53,54]] using the CHARMM36m force field "
++ "[[55]] and the CHARMM-modified TIP3P water model [[56]] in a cubic box with a 10 Å buffer, neutralized at "
 + "150 mM KCl, and contained "
 + "359,000–416,000 atoms."));
 body.push(P(
 "Hydrogen masses were repartitioned, permitting a 4 fs timestep with LINCS constraints on bonds to hydrogen "
-+ "[[55,56]]; electrostatics used particle-mesh Ewald [[57]]. After energy minimization, each replicate was "
++ "[[57,58]]; electrostatics used particle-mesh Ewald [[59]]. After energy minimization, each replicate was "
 + "equilibrated for 125 ps under NVT at 300 K and for 1 ns under NPT at 300 K and 1 bar with position restraints, "
 + "followed by 200 ns of unrestrained production, using the velocity-rescaling thermostat and stochastic cell "
-+ "rescaling [[58,59]]. Simulations were run with GROMACS 2023.2 [[60]]. Each system was simulated in three "
++ "rescaling [[60,61]]. Simulations were run with GROMACS 2023.2 [[62]]. Each system was simulated in three "
 + "replicates differing in initial velocity seed, giving 4 × 3 × 200 ns = 2,400 ns; all replicates were "
-+ "pooled and no representative trajectory was selected [[61]]. Protein coordinates were written every 20 ps and the "
++ "pooled and no representative trajectory was selected [[63]]. Protein coordinates were written every 20 ps and the "
 + "first 20 ns of each production run was discarded, leaving 9,001 frames per replicate. Because CHARMM-GUI "
 + "topologies do not carry IMGT insertion codes, simulated residues were mapped to the label rows and columns by "
 + "sequence alignment and confirmed by coordinates after rigid superposition, with every TCR row and all 84 MHC "
@@ -946,7 +964,7 @@ body.push(P(
 body.push(P(
 "The occupancy of a residue pair was the fraction of retained frames in which the two residues' minimum heavy-atom "
 + "distance was at most 4.5 Å, the same definition as the crystal labels, computed under the minimum-image "
-+ "convention with MDAnalysis [[62]],"));
++ "convention with MDAnalysis [[64]],"));
 body.push(EQ([
   msub("o", "ij"), mr(" = "),
   new MathFraction({ numerator: [msubsup("F", "ij", "contact")], denominator: [mr("F")] }),
@@ -962,7 +980,7 @@ body.push(P(
 + "counted as meaningfully occupied at an occupancy of at least 0.25, and for each complex the *k* highest-scoring "
 + "crystal-negative pairs, with *k* equal to its number of crystal-positive pairs, were compared with the base rate "
 + "among all crystal-negative pairs. Interface characterization used backbone and interface RMSD, per-loop Cα "
-+ "RMSF, buried solvent-accessible surface area computed by the Shrake–Rupley algorithm [[63]] and interface "
++ "RMSF, buried solvent-accessible surface area computed by the Shrake–Rupley algorithm [[65]] and interface "
 + "hydrogen bonds. MD occupancy is force-field dependent and is not treated as ground truth; four systems constitute "
 + "a case-controlled analysis and not a benchmark."));
 
@@ -973,7 +991,7 @@ body.push(P(
 /* ---- results ---- */
 body.push(H1("3. Results"));
 
-body.push(H2("3.1. TCR-IMAP predicts TCR\u2013MHC platform contact maps under predeclared protocols"));
+body.push(H2("3.1. Task, inputs and the predeclared evaluation framework"));
 body.push(P(
 "TCR-IMAP takes the amino-acid identities of the six CDR loops of both TCR chains and of a fixed structural window "
 + "on the MHC \u03b11/\u03b12 platform, and returns a score for every one of the 75 \u00d7 84 candidate residue "
@@ -1174,7 +1192,7 @@ body.push(P(
 + "so the inflation was not specific to one architecture. The same redundancy that inflates test performance "
 + "therefore also inflated model selection within our own pipeline."));
 
-body.push(H2("3.5. The predeclared per-residue comparison is unresolved; pairwise comparisons hold"));
+body.push(H2("3.5. The predeclared per-residue comparison is unresolved; secondary pairwise comparisons favor TCR-IMAP"));
 body.push(P(
 "The predeclared primary comparison, per-residue macro-AUPRC under tcr70, gave TCR-IMAP 0.7281 and Struct-TCS "
 + "0.6969, a difference of +0.0312 (95 % CI [−0.0049, +0.0650], p = 0.088) (Figure 4B). This is insufficient "
@@ -1393,11 +1411,11 @@ body.push(P(
 + "seen during training [[27]]. Where this has been examined in the adjacent specificity task, evaluation design "
 + "accounted for a substantial part of the reported performance [[29,32,33]]."));
 body.push(P(
-"TCR-IMAP is the method introduced here, and it is evaluated under protocols fixed before the results were "
-+ "produced: a dual-encoder cross-attention model predicting the contact map between TCR residues and the MHC "
-+ "class I \u03b11/\u03b12 platform from amino-acid "
-+ "identities alone, assessed under five frozen protocols, with a declared primary metric, protocol and "
-+ "comparison, and uncertainty estimated by a bootstrap over TCR clusters rather than over complexes."));
+"This study addresses the measurement. It provides a benchmark of 174 structures assessed under five frozen "
++ "protocols, with a declared primary metric, protocol and comparison, within-fold frequency priors as the "
++ "reference, and uncertainty estimated by a bootstrap over TCR clusters rather than over complexes. TCR-IMAP, a "
++ "sequence-based model predicting the contact map between TCR residues and the MHC class I \u03b11/\u03b12 "
++ "platform from amino-acid identities alone, is the method evaluated under it."));
 body.push(P(
 "On the pairwise task under tcr70, TCR-IMAP leads every baseline and comparator it was measured against. "
 + "It exceeded the within-fold pair-frequency prior by +0.0507 macro-AUPRC "
@@ -1460,13 +1478,17 @@ body.push(P(
 + "annotation could not be parsed. Allele-annotation holdout therefore does not guarantee that the MHC window itself is "
 + "unseen. Per-complex AUPRC correlates with a complex\u2019s "
 + "number of contacts and is not a measure of difficulty, which is why every comparison is a paired difference "
-+ "between methods on the same complexes [[48]]. The molecular dynamics comprises four complexes in three replicates "
++ "between methods on the same complexes [[50]]. The molecular dynamics comprises four complexes in three replicates "
 + "each and is a case study rather than a benchmark. The scope is human MHC class I and the \u03b11/\u03b12 "
 + "platform, and sequence identity throughout is an edit-distance similarity rather than gap-free alignment "
 + "identity."));
 body.push(P(
 "Two boundaries should be stated explicitly. First, no design experiment was performed here, so the results do not "
-+ "support using TCR-IMAP to guide the engineering of TCR sequences. Second, on the per-residue task the model did not "
++ "support using TCR-IMAP to guide the engineering of TCR sequences; that is the province of the generative models "
++ "that propose receptor sequences against a specified epitope or peptide–MHC complex [[66,67]]. Those models "
++ "generate the CDR3β loop alone, which, as one of them notes, cannot by itself specify the complete "
++ "recognition interface [[67]]; the maps predicted here instead describe the interface of a receptor that already "
++ "exists, spanning all six CDR loops across both chains and the MHC α1/α2 platform. Second, on the per-residue task the model did not "
 + "establish an advantage over a positional frequency prior. Within those bounds, the predicted maps have a defined use. "
 + "A contact map identifies which TCR positions are expected to engage the MHC platform and which MHC positions they "
 + "reach, so it can direct a mutational study to the residue pairs most likely to matter, rather than to a loop as a "
@@ -1476,32 +1498,32 @@ body.push(P(
 + "about which residue pairs to examine, not as a substitute for structural determination, and the comparison with the "
 + "frequency prior sets the standard any such hypothesis should meet. Applying the model to a receptor outside this "
 + "benchmark would additionally require an IMGT numbering step that the present implementation does not provide. The "
-+ "evaluation framework released alongside it serves a second purpose. The five protocols with frozen fold assignments "
++ "evaluation framework, the principal contribution of this work, does not depend on the model. The five protocols with frozen fold assignments "
 + "allow a new method, including the interface predictions of co-folding systems [[12,16,26]], to be evaluated on the "
 + "same partitions reported here, against the same within-fold frequency priors, on a benchmark whose redundancy is "
 + "characterized by cluster count, exact twins and per-complex nearest-neighbor similarity. The same design transfers to "
 + "adjacent tasks, where similarity between partitions has the same effect and where community challenges have reached "
-+ "the same conclusion [[33,37]]. The model-free contact footprint of the \u03b11/\u03b12 platform, which uses no model and no data "
++ "the same conclusion [[33,39]]. The model-free contact footprint of the \u03b11/\u03b12 platform, which uses no model and no data "
 + "split, is in turn directly usable in structural analysis of TCR\u2013pMHC interfaces."));
 
 body.push(H1("5. Conclusions"));
 body.push(P(
-"TCR-IMAP predicts the contact map between the TCR residues of a TCR\u2013pMHC class I complex and the MHC class I "
-+ "\u03b11/\u03b12 platform from "
-+ "amino-acid identities alone, through two sequence encoders, a cross-attention block and a bilinear output head. "
-+ "On the pairwise task under tcr70 it exceeds a within-fold pair-frequency prior by +0.0507 macro-AUPRC "
-+ "(higher on 112 of 174 complexes) and the reimplemented TEIM-Res by +0.0873 (143 of 174), and on the per-residue "
-+ "task under tcr70 it leads the reimplemented Struct-TCS by +0.1057 at 4.5 \u00c5 and +0.0964 at 6 \u00c5 on the 88 "
-+ "structures their datasets share; the predeclared per-residue comparison remains unresolved at this sample size. "
-+ "Apparent performance in this task is in addition a joint property of the method and the evaluation design: on "
-+ "this benchmark, controlling train/test sequence similarity, making the model-selection split cluster-disjoint, "
-+ "grouping the partitions of a docking-angle regressor and re-running a published single-split design each change "
-+ "the measured result, in one case reversing the ordering of two methods. The model, the frozen protocols, the "
-+ "characterized benchmark, the frequency-prior baselines and the model-free footprint are released together, so "
-+ "that the method can be reused and the conditionality of method rankings in this task remains visible and "
-+ "testable."));
+"Apparent performance in sequence-based prediction of TCR\u2013MHC platform contacts is a joint property of the "
++ "method and the evaluation design: on this benchmark of 174 TCR\u2013pMHC class I structures, controlling "
++ "train/test sequence similarity, making the model-selection split cluster-disjoint, grouping the partitions of a "
++ "docking-angle regressor and re-running a published single-split design each change the measured result, in one "
++ "case reversing the ordering of two methods. The characterized benchmark, the frozen protocols, the "
++ "frequency-prior baselines and the model-free footprint are released together with TCR-IMAP, a model that "
++ "predicts the contact map between the TCR residues of a TCR\u2013pMHC class I complex and the MHC class I "
++ "\u03b11/\u03b12 platform from amino-acid identities alone. Under that evaluation the predeclared per-residue "
++ "comparison remains unresolved at this sample size. In secondary comparisons on the pairwise task under tcr70, "
++ "TCR-IMAP exceeds a within-fold pair-frequency prior by +0.0507 macro-AUPRC (higher on 112 of 174 complexes) and "
++ "the reimplemented TEIM-Res by +0.0873 (143 of 174), and on the per-residue task under tcr70 it leads the "
++ "reimplemented Struct-TCS by +0.1057 at 4.5 \u00c5 and +0.0964 at 6 \u00c5 on the 88 structures their datasets "
++ "share. Releasing the model with the apparatus it was measured with allows it to be reused and keeps the "
++ "conditionality of method rankings in this task visible and testable."));
 
-body.push(H1("Data and Code Availability"));
+body.push(H1("Data and Software Availability"));
 body.push(P(
 "A release package containing all code, the frozen partitioning file, the complex table, the contact labels with their row and column manifests, the stored per-complex and per-pair prediction arrays, the comparator reimplementations, an environment specification, SHA-256 checksums over every file and a worked example has been assembled and tested from a clean copy outside the working repository. The code and data packages are staged from the same source revision. The code repository is https://github.com/Imrans-AI/TCR-IMAP, and the package is archived on Zenodo under the concept DOI 10.5281/zenodo.23940090, which always resolves to the most recent version. The worked example reproduces the reported pairwise results from the stored arrays on a CPU in under a minute; regenerating those predictions by retraining requires a GPU and is documented separately. The structures analyzed are publicly available from STCRDab [[9]] and the Protein Data Bank. Four cleaned coordinate files (3VXS, 5YXN, 7N1F and 8EO8) are included as MD inputs; the remaining source coordinates are referenced through retrieval instructions. The comparator reimplementations and a provenance table documenting adaptations, execution defects and unavailable components are included; the original authors’ repositories are not redistributed. Molecular dynamics input files, parameters, seeds, analysis scripts and the twelve output tables are included, so the occupancy analysis can be repeated independently; the trajectories are hundreds of gigabytes and are available from the corresponding author on reasonable request. Original code is licensed under MIT; original derived data and documentation are licensed under CC BY 4.0. Third-party material retains its own terms."));
 
@@ -1550,7 +1572,7 @@ function msubhat(b, sub) {
 
 const doc = new Document({
   creator: "Muhammad Imran",
-  title: "TCR-IMAP: A Dual-Encoder Cross-Attention Model for TCR-MHC Platform Contact Map Prediction",
+  title: "TCR-IMAP: Homology-Controlled Prediction of TCR-MHC Interface Contact Maps from Sequence",
   styles: {
     default: { document: { run: { font: FONT, size: SZ } } },
     paragraphStyles: [

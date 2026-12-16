@@ -62,3 +62,33 @@ python scripts/71_results_tables_v4.py
 
 `scripts/72_references_acs.py` records the ACS reference formatting and the PubMed/publisher
 verification behind it.
+
+## v5, the IEEE two-column build
+
+`build_manuscript_docx_v5_ieee.js` → `TCR-IMAP_manuscript_v5_IEEE.docx`, forked from the v4 builder
+so that v4 stays reproducible. It changes format only: no number, claim, caption or figure differs.
+
+```bash
+R=$PWD
+cd docs/manuscript
+NODE_PATH=$R/.build_tools/node_modules node build_manuscript_docx_v5_ieee.js
+```
+
+What the fork changes: letter page with IEEE margins (0.75 in top, 1 in bottom, 0.625 in sides) and
+two 3.5 in columns with a 0.25 in gutter; 10 pt body, 9 pt abstract, 8 pt captions and references;
+`Abstract—` and `Index Terms—` lead-ins; Roman-numeral sections with lettered subsections, applied
+by the `H1`/`H2` helpers rather than typed; bracketed citations on the baseline; IEEE reference
+strings; a page-one footnote carrying affiliations, e-mails and the whole funding paragraph; and the
+availability statement as a sentence closing the Introduction.
+
+**The two em dashes are required.** `Abstract—` and `Index Terms—` are the IEEE lead-ins. The house
+rule of zero em dashes still holds for prose, which has none. Count them with their lead-ins
+excluded, or the check fires on the format itself.
+
+**Wide material gets its own section.** A 3.5 in column cannot hold the figures or the two results
+tables, so each one, and the title block, is wrapped in `SPAN`/`UNSPAN` and `splitSections()` emits
+it as a single-column continuous section. The markers must stay balanced: an unclosed `SPAN` puts
+the rest of the paper in one column. A continuous section may not end on a table, so the splitter
+appends an empty paragraph after one.
+
+Expected for v5: **13 equations, references 1–67 contiguous, 25 pages**, 2 em dashes, both lead-ins.

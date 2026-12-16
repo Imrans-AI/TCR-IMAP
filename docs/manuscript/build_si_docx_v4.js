@@ -163,7 +163,7 @@ front.push(new Paragraph({
 }));
 front.push(new Paragraph({
   children: [new TextRun({
-    text: "TCR-IMAP: A Dual-Encoder Cross-Attention Model for TCR–MHC Contact Map Prediction",
+    text: "TCR-IMAP: Homology-Controlled Prediction of TCR–MHC Interface Contact Maps from Sequence",
     font: FONT, size: 26, bold: true, italics: true,
   })],
   alignment: AlignmentType.CENTER, spacing: { after: 160, line: 300, lineRule: LineRuleType.AUTO },
@@ -251,7 +251,7 @@ tablesBody.push(P("These tables are generated from the committed result tables b
 
 const doc = new Document({
   creator: "Muhammad Imran",
-  title: "Supporting Information - TCR-IMAP: A Dual-Encoder Cross-Attention Model for TCR-MHC Contact Map Prediction",
+  title: "Supporting Information - TCR-IMAP: Homology-Controlled Prediction of TCR-MHC Interface Contact Maps from Sequence",
   styles: { default: { document: { run: { font: FONT, size: SZ } } } },
   sections: [
     {
