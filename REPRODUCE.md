@@ -89,15 +89,16 @@ so a different matplotlib gives a visually identical figure with a different has
 `scripts/70_fig1_workflow.py` refuses to run without `--allow-superseded` and can only write to
 `figures/previous_versions/`.
 
-Rebuilding the manuscript and the Supporting Information needs Node.js and `docx@9.15.0`:
+Rebuilding the Supporting Information needs Node.js and `docx@9.15.0`:
 
 ```bash
-NODE_PATH=<dir containing node_modules> node docs/manuscript/build_manuscript_docx_v3.js
-NODE_PATH=<dir containing node_modules> node docs/manuscript/build_si_docx_v3.js
+NODE_PATH=<dir containing node_modules> node docs/manuscript/build_si_docx_v4.js
 ```
 
-`docs/manuscript/BUILD_NOTES_v3.md` explains why the `docx` version is pinned: 9.7.1 silently breaks
-all thirteen equations while leaving the XML text correct.
+`docs/manuscript/BUILD_NOTES_v4.md` explains why the `docx` version is pinned: 9.7.1 silently breaks
+all thirteen equations while leaving the XML text correct. The manuscript-text builders are not
+redistributed: they typeset superseded manuscript versions and reproduce no reported result. Every
+number they typeset comes from `docs/manuscript/results_tables_v4.json`, which is included.
 
 ---
 

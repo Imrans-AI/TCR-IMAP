@@ -10,6 +10,10 @@ NODE_PATH=$R/.build_tools/node_modules node build_si_docx_v4.js
 `.build_tools/` holds the pinned `docx` package and is not part of this repository; create it with
 `npm install --prefix .build_tools docx@9.15.0`.
 
+The release package ships `build_si_docx_v4.js` but not the manuscript-text builders: those typeset
+superseded manuscript versions and reproduce no reported result, and every number they typeset comes
+from `results_tables_v4.json`, which is shipped.
+
 The builders are the authority. **Never edit the `.docx` by hand**: any such edit is lost at the
 next build, and see the LibreOffice warning below.
 
