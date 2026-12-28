@@ -10,7 +10,7 @@ sequence alone, together with the frozen benchmark and homology-controlled evalu
 measured under.
 
 > **TCR-IMAP: Homology-Controlled Prediction of TCR–MHC Interface Contact Maps from Sequence**
-> Muhammad Imran, Waqar Ali, Syed Mansoor Jan, Muhammad Rizwan, Adil Farooq, Wanwan Huang\*, Dongqing Wei\*
+> Muhammad Imran, Waqar Ali, Syed Mansoor Jan, Muhammad Rizwan, Adil Farooq, Wenji Ma, Wanwan Huang\*, Dongqing Wei\*
 > Manuscript in preparation; not currently under submission.
 > \*Corresponding authors.
 
@@ -323,7 +323,7 @@ If you use this code or the benchmark, please cite the manuscript and the archiv
 @article{imran2026tcrimap,
   title   = {{TCR-IMAP}: Homology-Controlled Prediction of {TCR--MHC} Interface Contact Maps from Sequence},
   author  = {Imran, Muhammad and Ali, Waqar and Jan, Syed Mansoor and Rizwan, Muhammad
-             and Farooq, Adil and Huang, Wanwan and Wei, Dongqing},
+             and Farooq, Adil and Ma, Wenji and Huang, Wanwan and Wei, Dongqing},
   year    = {2026},
   note    = {Manuscript in preparation}
 }
@@ -331,7 +331,7 @@ If you use this code or the benchmark, please cite the manuscript and the archiv
 @software{imran2026tcrimap_archive,
   title     = {{TCR-IMAP}: benchmark, frozen protocols, stored predictions and analysis code},
   author    = {Imran, Muhammad and Ali, Waqar and Jan, Syed Mansoor and Rizwan, Muhammad
-               and Farooq, Adil and Huang, Wanwan and Wei, Dongqing},
+               and Farooq, Adil and Ma, Wenji and Huang, Wanwan and Wei, Dongqing},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.23940090}
