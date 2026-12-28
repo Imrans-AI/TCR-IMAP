@@ -108,13 +108,13 @@ smin, smax, smed = int(STR.straddle.min()), int(STR.straddle.max()), float(STR.s
 print(f"straddling clusters, random split: {STR.straddle.tolist()}  min {smin}, max {smax}, median {smed}")
 
 # ------------------------------------------------------------------ figure
-FW, FH = PAGE_WIDTH_IN, 6.2
+FW, FH = PAGE_WIDTH_IN, 4.50
 fig = plt.figure(figsize=(FW, FH))
 def axin(l, b, w, h): return fig.add_axes([l / FW, b / FH, w / FW, h / FH])
 C = {k: METHOD_COLORS[v] for k, v in {**TRAINED, **COMP}.items()}
 
 # --- A
-ax = axA = axin(0.62, 3.40, 6.45, 2.05)
+ax = axA = axin(0.62, 2.74, 6.45, 1.30)
 OFF = {"Ours": -0.26, "Struct-TCS": 0.0, "Seq-TCS": 0.26}
 DS = {"random split": -0.07, "cluster-disjoint": 0.07}
 for i, p in enumerate(PROTOS):
@@ -144,11 +144,11 @@ ax.legend(handles=[Line2D([], [], marker="s", ls="", ms=5, mfc=C[k], mec="none",
           [Line2D([], [], marker=MK[s], ls="", ms=4.5, mfc="0.35", mec="0.35", label=f"{s} validation") for s in SPLITS],
           loc="lower left", ncol=5, frameon=False, fontsize=6.3, handletextpad=0.2, columnspacing=1.0,
           bbox_to_anchor=(0.0, -0.01))
-ax.set_title("Per-residue benchmark under each validation split", fontsize=8, pad=13)
+ax.set_title("Per-residue benchmark under each validation split", fontsize=8, pad=9)
 
 # --- B
 BL, BW = 1.30, 1.45
-ax = axB = axin(BL, 0.55, BW, 1.95)
+ax = axB = axin(BL, 0.46, BW, 1.40)
 XD, XP = 1 + 0.10 / BW, 1 + 1.35 / BW      # text columns at fixed inch offsets right of the axes
 yy, ylab = [], []
 y = 0
@@ -166,7 +166,7 @@ for k, lab in COMP.items():
             f"protocol=tcr70, comparison=TCR-IMAP vs {lab}, split={s}")
         yy.append(y); ylab.append(f"vs {lab}\n{s}")
         y -= 1
-    y -= 0.6
+    y -= 0.3
 ax.axvline(0, ls="--", lw=0.8, color="0.4")
 ax.set_yticks(yy); ax.set_yticklabels(ylab, fontsize=6.0, linespacing=1.1)
 ax.set_ylim(min(yy) - 0.7, 0.7)
@@ -176,7 +176,7 @@ for x, h in ((XD, "Δ [95% CI]"), (XP, "p")):
 ax.set_title("tcr70 comparisons", fontsize=8, pad=12)
 
 # --- C
-ax = axC = axin(5.40, 0.55, 1.70, 1.95)
+ax = axC = axin(5.40, 0.46, 1.70, 1.40)
 x = 0
 xt, xl = [], []
 for p in PROTOS:
@@ -192,7 +192,7 @@ ax.axhline(smed, **dict(color="k", ls=(0, (1, 1.3)), lw=1.0))
 ax.set_xticks(xt); ax.set_xticklabels(xl, fontsize=6.3, rotation=35, ha="right", rotation_mode="anchor")
 ax.set_xlim(-0.8, x - 0.5); ax.set_ylim(0, 17.5)
 ax.set_ylabel("clu70 clusters on both sides\nof model selection, per fold", linespacing=1.2)
-ax.set_title("Random split: shared clusters", fontsize=8, pad=20)
+ax.set_title("Random split: shared clusters", fontsize=8, pad=16)
 ax.text(0.0, 1.0, minus(f"{len(STR)} folds: range {smin}–{smax}, median {smed:g} (dotted)\n"
                         "cluster-disjoint: 0 in every fold"),
         transform=ax.transAxes, ha="left", va="bottom", fontsize=5.8, color=TXT)

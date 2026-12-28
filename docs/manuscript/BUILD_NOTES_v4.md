@@ -96,3 +96,46 @@ the rest of the paper in one column. A continuous section may not end on a table
 appends an empty paragraph after one.
 
 Expected for v5: **13 equations, references 1–67 contiguous, 25 pages**, 2 em dashes, both lead-ins.
+
+## v5 Supporting Information
+
+```bash
+R=$PWD/../..
+NODE_PATH=$R/.build_tools/node_modules node build_si_docx_v5.js
+```
+
+`build_si_docx_v5.js` -> `TCR-IMAP_supporting_information_v5.docx`, forked from `build_si_docx_v4.js`
+so that v4 stays reproducible. v5 adds the **Supplementary Notes**, which carry the material moved
+out of the main text when the manuscript was compressed to the IEEE page budget. Every note is the
+main-text passage it replaces, verbatim; no number, interval, p value or sample size differs. The
+notes repeat the main-text equations under their own numbering (S1, S2, ...), so the SI builder now
+imports the `docx` math classes and defines its own `EQ`. Citation markers `[[n]]` render as `[n]`
+and refer to the main-text reference list, which the SI does not repeat.
+
+## Measuring the page layout: a trap
+
+**`pdftotext -layout` line counts do not measure how full a page is in a two-column document.**
+It emits one output row per printed row, and in a two-column layout that single row carries the
+text of *both* columns. A page holding a half-page full-width figure plus a full complement of
+two-column body text therefore yields about twenty "lines", while a page of references in a single
+flow yields eighty. Ranking pages by that count makes every figure page look nearly empty.
+
+The same output misleads a second way: a full-width figure caption is a one-column section, so its
+text appears in the stream *before* the two-column body text of the same page. `pdftotext -f N -l N
+| head` on a figure page shows only the caption, which reads as though the page held nothing else.
+
+On 21 December 2026 both of these together produced a false finding: that each full-width figure
+opened a standalone section and sat alone on a page, wasting about two pages. Rendering the pages
+with `pdftoppm` disproved it. **Every full-width figure already sits at the top of its page with
+two-column body text flowing below it**, which is the IEEE `figure*` behavior, and the
+SPAN/UNSPAN continuous-section mechanism in `build_manuscript_docx_v5_ieee.js` is what produces
+it. A paragraph-frame (`w:framePr`, `wrap="notBeside"`) implementation was written and tested as a
+replacement; it renders correctly and gives **exactly the same 17 pages**, so it was discarded
+rather than carried as an unnecessary change to a layout that has been stable since v1.
+
+**Check page fill by rendering, not by counting text lines:**
+
+```bash
+soffice --headless --convert-to pdf docs/manuscript/TCR-IMAP_manuscript_v5_IEEE.docx
+pdftoppm -png -r 40 -f 8 -l 8 TCR-IMAP_manuscript_v5_IEEE.pdf page8   # then look at page8-08.png
+```

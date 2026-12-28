@@ -10,6 +10,7 @@ are. Numbers inside identifiers (CDR1, TRAV12, 5yxn, 1061A, α1, S3) are not num
 Reads committed tables (and, where a figure already recomputes from them, the stored per-complex arrays) only;
 nothing is trained or scored. usage: python scripts/58_verify_captions.py
 """
+import os
 import re, sys, json
 import numpy as np, pandas as pd
 sys.path.insert(0, "src")
@@ -379,6 +380,9 @@ const(F, "0.70 2,000", "strictest threshold; recorded resamples")
 # ======================================================================= check the captions
 text = open("docs/manuscript/FIGURE_CAPTIONS.md").read()
 secs = dict(re.findall(r"^## (Figure S?\d+)\n(.*?)(?=^## |\Z)", text, flags=re.S | re.M))
+# Blockquote lines are editorial notes about the caption (where it is printed, when it moved),
+# not part of it, so their numbers are not checked against the tables.
+secs = {k: "\n".join(l for l in v.split("\n") if not l.lstrip().startswith(">")) for k, v in secs.items()}
 assert set(ALL) <= set(secs), set(ALL) - set(secs)
 TOK = re.compile(r"(?<![\w./])[−+]?\d[\d,]*(?:\.\d+)?(?![\w/²])")
 bad_total, report = 0, []
@@ -398,4 +402,83 @@ for f in ALL:
     bad_total += len(bad)
 print("\n".join(report))
 print(f"\n{'ALL CAPTION NUMBERS VERIFIED' if bad_total == 0 else f'{bad_total} UNVERIFIED NUMBER(S)'}")
-sys.exit(1 if bad_total else 0)
+
+# ======================================================================= check the panel letters
+# Every in-text "Figure 3B" / "Supporting Figure S9A" must name a panel the figure actually draws.
+# Three stale panel references have reached the manuscript this way: two in the Discussion and one
+# in a supporting note, each left behind when a figure lost a panel. A caption-number check cannot
+# see them, because a panel letter is not a number.
+#
+# The authority for what a figure draws is its script's style.panel_letters() call: it is made once
+# per figure with the panels it places, and raises if a letter is clipped or collides, so a letter
+# passed to it is a letter on the page. A figure whose script makes no such call draws no letters.
+# Figure 1 is the author-approved asset (figures/main/Figure_1.SOURCE.md), which names its two panels.
+ASSET_PANELS = {
+    "figures/main/Figure_1.png": "AB",      # approved asset: (A) benchmark, (B) pairwise architecture
+    "figures/main/Figure_2.png": "ABCDE",   # 38b_fig2_dataset_p82v1.py       PANELS["A"]..["E"]
+    "figures/main/Figure_3.png": "ABCDE",   # 55_fig3_inflation_p84v2.py      PANELS["A"]..["E"]
+    "figures/main/Figure_4.png": "ABCD",    # 55_fig4_benchmark_p84v2.py      letter(..,"A"/"B") + scatter(..,"C"/"D")
+    "figures/main/Figure_5.png": "ABCDE",   # 55_fig5_footprint_p84v2.py      panel_letters literal
+    "figures/main/Figure_6.png": "ABCD",    # 55_fig6_ablation_p84v2.py       PANELS["A"],["B"] + loop "C","D"
+    "figures/main/Figure_7.png": "ABCDE",   # 56_fig7_md_occupancy.py         panel_letters literal
+    "figures/main/Figure_8.png": "",        # 73_fig5_ablation_column.py      one panel, no letters
+    "figures/supplementary/Figure_S1.png": "",      # no panel_letters call: single panel, no letters
+    "figures/supplementary/Figure_S2.png": "",      # no panel_letters call
+    "figures/supplementary/Figure_S3.png": "ABCD",  # 56_figS_md_characterisation.py  letters "ABCD"
+    "figures/supplementary/Figure_S4.png": "ABC",   # 57_figS_validation_split.py     panel_letters literal
+    "figures/supplementary/Figure_S5.png": "",      # no panel_letters call
+    "figures/supplementary/Figure_S6.png": "AB",    # 57_figS_comparator_seeds.py     panel_letters literal
+    "figures/supplementary/Figure_S7.png": "",      # no panel_letters call
+    "figures/supplementary/Figure_S8.png": "AB",    # 57_figS_allele_trbv.py          panel_letters literal
+    "figures/supplementary/Figure_S9.png": "ABC",   # 57_figS_sweep_composition.py    panel_letters literal
+}
+
+# Printed numbering is not asset numbering: figures have been promoted out of the Supporting
+# Information and demoted into it, and each keeps its asset file name. Read the mapping from the
+# builders, so promoting or demoting another figure needs no edit here.
+MAIN_JS, SI_JS = "docs/manuscript/build_manuscript_docx_v5_ieee.js", "docs/manuscript/build_si_docx_v5.js"
+# The manuscript-text builders are not redistributed (release/packaging/stage_release.py), so in the
+# released package this section has nothing to read. Skip it there rather than crash: the caption-number
+# check above is the part that verifies a reported value, and it needs no builder.
+if not (os.path.exists(MAIN_JS) and os.path.exists(SI_JS)):
+    print("\n--- panel letters ---\nskipped: the manuscript builders are not part of this package, so the\nprinted-to-asset figure mapping cannot be read. Run this check in the full repository.")
+    sys.exit(1 if bad_total else 0)
+mj, sj = open(MAIN_JS).read(), open(SI_JS).read()
+printed = {}
+_f1 = re.search(r'const FIG1 = path\.join\(REPO, "([^"]+)"\)', mj).group(1)
+for _lab in re.findall(r'figure\(FIG1, "(Figure \d+)"', mj):
+    printed[_lab] = _f1
+for _src, _lab in re.findall(r'(?:col)?[Ff]igure\(path\.join\(REPO, "([^"]+)"\), "(Figure \d+)"', mj):
+    printed[_lab] = _src
+_labs = re.findall(r'^ \["(Figure S\d+)"', sj, flags=re.M)
+_srcs = re.findall(r'^  "([^"]+\.png)",$', sj, flags=re.M)
+assert len(_labs) == len(_srcs) and _labs, (len(_labs), len(_srcs))
+printed.update(dict(zip(_labs, _srcs)))
+assert set(printed.values()) <= set(ASSET_PANELS), set(printed.values()) - set(ASSET_PANELS)
+
+# A reference carries its panel letters immediately after the number: "Figure 3B", "Figure 3A, B".
+# Only lettered references are checked; a bare "Figure 6" in historical prose names no panel.
+REF = re.compile(r"Figures?\s+(S?\d+)((?:[A-F])(?:\s*,\s*[A-F])*)(?![\w])")
+panel_bad = []
+for _doc, _text in (("article", mj), ("supporting information", sj)):
+    fused = re.sub(r'"\s*\+\s*"', "", _text, flags=re.S)      # join JS-concatenated string literals
+    prose = " | ".join(re.findall(r'"((?:[^"\\]|\\.)*)"', fused))   # strings only, so comments are not prose
+    for mo in REF.finditer(prose):
+        lab = "Figure " + mo.group(1)
+        where = prose[max(0, mo.start() - 70):mo.end() + 30].replace("\n", " ")
+        if lab not in printed:
+            panel_bad.append((_doc, mo.group(0), f"{lab} is not a figure of either document", where))
+            continue
+        have = ASSET_PANELS[printed[lab]]
+        for L in re.findall(r"[A-F]", mo.group(2)):
+            if L not in have:
+                panel_bad.append((_doc, mo.group(0), f"{lab} has no panel {L} (panels: {have or 'none'})", where))
+
+print("\n--- panel letters ---")
+for lab in sorted(printed, key=lambda x: (x.startswith("Figure S"), int(re.sub(r"\D", "", x)))):
+    print(f"    {lab:>11}  panels {ASSET_PANELS[printed[lab]] or '(none)':<6} <- {printed[lab]}")
+for d, ref, why, where in panel_bad:
+    print(f"  [{d}] {ref!r}: {why}\n        ...{where}...")
+print(f"\n{'ALL PANEL REFERENCES VALID' if not panel_bad else f'{len(panel_bad)} BAD PANEL REFERENCE(S)'}")
+
+sys.exit(1 if (bad_total or panel_bad) else 0)

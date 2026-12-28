@@ -60,8 +60,12 @@ ang = pd.DataFrame([json.loads(l) for l in open(ANG_PATH)])
 assert (sc.n == 174).all(), "expected n=174 at every threshold"
 assert (ang.n == 172).all(), "expected n=172 at every docking-angle row"
 
-fig = plt.figure(figsize=(7.2, 7.9), constrained_layout=True)
-gs = fig.add_gridspec(3, 2, height_ratios=[1, 1, 1.05])
+# Two-column journal geometry: the panels are laid out as a wide 2 x 3 grid rather than a tall
+# 3 x 2 stack, so the figure is wider than it is tall and does not consume a full page when it is
+# placed across both columns. Panel letters still follow reading order and no panel, axis range,
+# scale or value is changed.
+fig = plt.figure(figsize=(7.2, 4.8), constrained_layout=True)
+gs = fig.add_gridspec(2, 3)
 
 # --- A  model vs prior --------------------------------------------------
 ax = fig.add_subplot(gs[0, 0])
@@ -77,7 +81,7 @@ ax.set_xticklabels(["none", "0.95", "0.90", "0.85", "0.80", "0.75", "0.70"], fon
 ax.legend(frameon=False, fontsize=6, loc="upper right", handlelength=1.2)
 UNR = sc[sc.threshold > 1.0].iloc[0]
 STR = sc[sc.threshold == 0.70].iloc[0]
-ax.text(0.97, 0.60, minus("drop from none to 0.70: %s %+.4f, prior %+.4f"
+ax.text(0.97, 0.62, minus("drop from none to 0.70:\n%s %+.4f\nprior %+.4f"
         % (MODEL_LABEL, STR.model - UNR.model, STR.freq - UNR.freq)),
         transform=ax.transAxes, fontsize=6, ha="right", va="top",
         linespacing=1.4, color="0.25")
@@ -116,7 +120,7 @@ ax.set_title("Advantage over a shortcut prior", fontsize=8, pad=3)
 PANELS["B"] = [ax]
 
 # --- C  docking-angle MAE ------------------------------------------------
-ax = fig.add_subplot(gs[1, 0])
+ax = fig.add_subplot(gs[0, 2])
 ORD = ["random", "allele", "trbv"]
 LAB = {"random": "random", "allele": "allele\nholdout", "trbv": "TRBV\nholdout"}
 base = ang.baseline_mae.iloc[0]
@@ -126,8 +130,8 @@ for i, s in enumerate(ORD):
     ax.scatter(np.full(len(d), i) + np.linspace(-0.09, 0.09, len(d)),
                d.mae, s=24, color=c, zorder=3, edgecolor="none")
     ax.hlines(d.mae.mean(), i - 0.22, i + 0.22, color=c, lw=1.6, zorder=2)
-    ax.text(i, 1.4, minus("r = %.2f to %.2f" %(d.pearson.min(), d.pearson.max())),
-            ha="center", fontsize=6, color=c)
+    ax.text(i, 2.6, minus("r = %.2f\nto %.2f" % (d.pearson.min(), d.pearson.max())),
+            ha="center", va="bottom", fontsize=5.6, color=c, linespacing=1.25)
 ax.axhline(base, ls="--", lw=1.0, color="0.35")
 ax.text(-0.42, base + 0.35, minus("median baseline %.1f°" % base), fontsize=6,
         ha="left", va="bottom", color="0.35")
@@ -142,7 +146,7 @@ ax.set_title("Docking-angle regression", fontsize=8, pad=3)
 PANELS["C"] = [ax]
 
 # --- D  docking-angle R-squared (new: now persisted under p82v1) --------
-ax = fig.add_subplot(gs[1, 1])
+ax = fig.add_subplot(gs[1, 0])
 for i, s in enumerate(ORD):
     d = ang[ang.split_by == s]
     c = ANGLE_C
@@ -169,7 +173,7 @@ PD = pd.read_csv("results/review/size_matched_control/per_draw_metrics.tsv", sep
 PD = PD[PD.draw_seed != "mean_over_draws"].copy()
 PD["diff"] = PD["diff"].astype(float)
 
-ax = fig.add_subplot(gs[2, :])
+ax = fig.add_subplot(gs[1, 1:])
 xs = np.arange(len(CE))
 RAND_C = "0.30"
 
@@ -228,9 +232,10 @@ ax.legend(handles=h, frameon=False, fontsize=6, loc="upper left", handlelength=1
 ax.set_title("Training-size-matched control: same training-set size, no similarity filter",
              fontsize=8, pad=3)
 ax.set_ylim(-0.055, float(UNR["diff"]) + 0.105)
-ax.text(0.5, 0.012, minus("error bars: 95% cluster bootstrap (20,000 resamples, seed 42); "
+ax.text(0.5, 0.012, minus("error bars: 95% cluster bootstrap (20,000 resamples, seed 42);\n"
         "the five draws are shown as points, which are a spread and not an interval"),
-        transform=ax.transAxes, fontsize=5.6, ha="center", va="bottom", color="0.4")
+        transform=ax.transAxes, fontsize=5.6, ha="center", va="bottom", color="0.4",
+        linespacing=1.25)
 PANELS["E"] = [ax]
 
 panel_letters(fig, PANELS)          # one fixed offset for every figure (style.py)

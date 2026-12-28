@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive Results Tables 1 and 2 of the v4 manuscript from the committed artifacts.
+"""Derive Results Tables 1, 2 and 3 of the v4/v5 manuscript from the committed artifacts.
 
 Every numeric cell is read from a frozen file; none is typed by hand. The qualitative columns -
 what a protocol controls and what role it plays - are editorial text and are written here so that
@@ -58,36 +58,42 @@ assert N == 174, N
 # Display name, frozen key, and the two control columns. The qualifications here are the ones
 # Methods 2.3 carries in full; they are repeated in short form so the table is readable alone.
 T1_SPEC = [
+    # Methods II-B is a table rather than prose, so each protocol's caveat is carried in its own
+    # cell. Nothing is softened: the legacy partition is still said not to be a double holdout,
+    # the allele protocol is still said to hold out annotation rather than MHC sequence, and the
+    # caption still says the protocols are not ordered by strictness.
+    # (display name, frozen key, what is held out, what it controls, caveat)
     ("random", "random",
-     "none; folds are drawn over complexes",
-     "none",
-     "reference point; the inflation other protocols remove is measured against it"),
+     "complexes, at random",
+     "nothing; the reference point against which the others are read",
+     "**Inflated by construction.** Near-duplicate receptors fall on both sides of the split, so "
+     "its values are not an estimate of performance on an unseen receptor"),
     ("intersection (legacy)", "double",
-     "partial; test complexes are selected at the intersection of a held-out cluster and a "
-     "held-out allele group, but all non-test complexes remain in training, so the held-out groups "
-     "are still seen",
-     "partial, in the same sense",
-     "legacy, retained for continuity with earlier work; not a double holdout and not a point on "
-     "any strictness ranking"),
+     "complexes at the intersection of a held-out cluster and a held-out allele group",
+     "partially, on both sides",
+     "**Not a double holdout.** All non-test complexes remain in training, so the held-out groups "
+     "are still seen and no claim about jointly unseen clusters and alleles is supported. "
+     "Retained for continuity with earlier work; no corrected replacement was built"),
     ("allele-annotation holdout", "allele",
-     "none",
-     "holdout is by parsed allele annotation, not by MHC sequence: 108 complexes carry no "
-     "annotation and never leave training, and for 32 of the 64 evaluated complexes an identical "
-     "84-residue MHC window is present in training",
-     "MHC-side redundancy, as far as the available annotation allows"),
+     "MHC alleles, by their parsed annotation",
+     "MHC-side redundancy, as far as the annotation allows",
+     "**Holds out annotation, not MHC sequence.** The 84-residue window takes only 28 distinct "
+     "values across the 174 complexes, and the 108 complexes carrying no annotation never leave "
+     "training"),
     ("temporal", "temporal",
-     "none",
-     "none",
-     "prospective-style split by deposition date"),
+     "complexes deposited on or after 1 January 2020",
+     "shift over time, prospective-style",
+     "a single split, not a cross-validation"),
     ("tcr70", "tcr70",
-     "whole TCR clusters at a similarity ratio of 0.70 are held out; zero train/test cluster "
-     "overlap in every fold",
-     "none; it partitions on TCR sequence only",
-     "primary protocol; the predeclared comparison is made under it"),
+     "whole TCR clusters at a similarity ratio of 0.70",
+     "TCR-side redundancy; zero train/test cluster overlap in every fold",
+     "**The primary protocol**, carrying the predeclared comparison. Maximum train/test "
+     "similarity 0.696, and no test complex above 0.90 under any of the three sequence "
+     "definitions"),
 ]
 
 table1 = []
-for name, key, tcr_ctl, mhc_ctl, role in T1_SPEC:
+for name, key, held_out, controls, caveat in T1_SPEC:
     folds = proto[key]
     evaluated = sum(len(f) for f in folds if len(f) >= MIN_FOLD)
     dropped = sum(1 for f in folds if len(f) < MIN_FOLD)
@@ -95,9 +101,9 @@ for name, key, tcr_ctl, mhc_ctl, role in T1_SPEC:
         "protocol": name,
         "folds": str(len(folds)) + (f" ({dropped} dropped, n < {MIN_FOLD})" if dropped else ""),
         "evaluated": f"{evaluated} of {N}",
-        "tcr_control": tcr_ctl,
-        "mhc_control": mhc_ctl,
-        "role": role,
+        "held_out": held_out,
+        "controls": controls,
+        "caveat": caveat,
     })
 
 # ------------------------------------------------------------------ Table 2
@@ -148,11 +154,46 @@ for t2, key in zip(table2[1:3], ("tcr70: TCR-IMAP vs pair-frequency prior",
     w, tot = wins.split("/")
     assert f"higher on {w} of {tot}" in t2["interpretation"], (key, wins)
 
+# ------------------------------------------------------------------ Table 3
+# All eight ablations of the pairwise model under tcr70, read from the same frozen statistics
+# file as Table 2. Rows are ordered by the size of the effect, largest first. Both null ablations
+# are kept: they are evidence about what the model does not need, not omissions.
+ABL_SPEC = [
+    ("shuffle_tcr", "TCR residues shuffled within each loop"),
+    ("no_germline", "Germline CDR1/CDR2 tokens removed"),
+    ("no_tcr", "TCR residue identity masked"),
+    ("shuffle_mhc", "MHC residues shuffled across positions"),
+    ("no_mhc", "MHC residue identity masked"),
+    ("no_cdr3", "CDR3 + FR4 tokens removed"),
+    ("no_cross", "Cross-attention removed"),
+    ("dot_head", "Bilinear head replaced by dot product"),
+]
+
+table3 = []
+for key, label in ABL_SPEC:
+    r = row("ablation (full - ablated)", key)
+    table3.append({
+        "ablation": label,
+        "key": key,
+        "delta": signed(float(r["diff"])),
+        "ci": ci(float(r["lo"]), float(r["hi"])),
+        "p": pstr(float(r["p"])),
+        "p_holm": pstr(float(r["p_holm"])),
+        "survives": "yes" if bool(r["survives_holm"]) else "no",
+        "n": int(r["n"]),
+    })
+
+# the ordering claimed above must hold in the data, not only in the spec
+diffs = [float(row("ablation (full - ablated)", k)["diff"]) for k, _ in ABL_SPEC]
+assert diffs == sorted(diffs, reverse=True), diffs
+assert sum(t["survives"] == "yes" for t in table3) == 3
+
 payload = {
     "generated_by": "scripts/71_results_tables_v4.py",
     "sources": {str(p.relative_to(ROOT)): sha(p) for p in (PROTO, META, STATS)},
     "table1": table1,
     "table2": table2,
+    "table3": table3,
 }
 OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
 
@@ -164,3 +205,7 @@ print("\nTable 2")
 for r in table2:
     print(f"  {r['comparison']:<34} {r['task']:<12} {r['protocol']:<8} "
           f"{r['delta']} {r['ci']}  p {r['p']}  n {r['n']}")
+print("\nTable 3")
+for r in table3:
+    print(f"  {r['ablation']:<40} {r['delta']} {r['ci']}  p {r['p']:<8} Holm {r['p_holm']:<8} "
+          f"survives {r['survives']}")

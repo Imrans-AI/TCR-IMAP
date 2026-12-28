@@ -72,7 +72,7 @@ assert N_EVAL["allele"] == 64
 iu = np.triu_indices_from(S, k=1); off = S[iu]
 D = S.copy(); np.fill_diagonal(D, -1); nn = D.max(axis=1)
 
-fig = plt.figure(figsize=(PAGE_WIDTH_IN, 5.0), constrained_layout=True)
+fig = plt.figure(figsize=(PAGE_WIDTH_IN, 4.25), constrained_layout=True)
 gs = fig.add_gridspec(2, 6)
 
 # --- A  V-gene usage --------------------------------------------------------------------

@@ -10,41 +10,41 @@
       "protocol": "random",
       "folds": "5",
       "evaluated": "174 of 174",
-      "tcr_control": "none; folds are drawn over complexes",
-      "mhc_control": "none",
-      "role": "reference point; the inflation other protocols remove is measured against it"
+      "held_out": "complexes, at random",
+      "controls": "nothing; the reference point against which the others are read",
+      "caveat": "**Inflated by construction.** Near-duplicate receptors fall on both sides of the split, so its values are not an estimate of performance on an unseen receptor"
     },
     {
       "protocol": "intersection (legacy)",
       "folds": "3",
       "evaluated": "30 of 174",
-      "tcr_control": "partial; test complexes are selected at the intersection of a held-out cluster and a held-out allele group, but all non-test complexes remain in training, so the held-out groups are still seen",
-      "mhc_control": "partial, in the same sense",
-      "role": "legacy, retained for continuity with earlier work; not a double holdout and not a point on any strictness ranking"
+      "held_out": "complexes at the intersection of a held-out cluster and a held-out allele group",
+      "controls": "partially, on both sides",
+      "caveat": "**Not a double holdout.** All non-test complexes remain in training, so the held-out groups are still seen and no claim about jointly unseen clusters and alleles is supported. Retained for continuity with earlier work; no corrected replacement was built"
     },
     {
       "protocol": "allele-annotation holdout",
       "folds": "5 (1 dropped, n < 3)",
       "evaluated": "64 of 174",
-      "tcr_control": "none",
-      "mhc_control": "holdout is by parsed allele annotation, not by MHC sequence: 108 complexes carry no annotation and never leave training, and for 32 of the 64 evaluated complexes an identical 84-residue MHC window is present in training",
-      "role": "MHC-side redundancy, as far as the available annotation allows"
+      "held_out": "MHC alleles, by their parsed annotation",
+      "controls": "MHC-side redundancy, as far as the annotation allows",
+      "caveat": "**Holds out annotation, not MHC sequence.** The 84-residue window takes only 28 distinct values across the 174 complexes, and the 108 complexes carrying no annotation never leave training"
     },
     {
       "protocol": "temporal",
       "folds": "1",
       "evaluated": "60 of 174",
-      "tcr_control": "none",
-      "mhc_control": "none",
-      "role": "prospective-style split by deposition date"
+      "held_out": "complexes deposited on or after 1 January 2020",
+      "controls": "shift over time, prospective-style",
+      "caveat": "a single split, not a cross-validation"
     },
     {
       "protocol": "tcr70",
       "folds": "5",
       "evaluated": "174 of 174",
-      "tcr_control": "whole TCR clusters at a similarity ratio of 0.70 are held out; zero train/test cluster overlap in every fold",
-      "mhc_control": "none; it partitions on TCR sequence only",
-      "role": "primary protocol; the predeclared comparison is made under it"
+      "held_out": "whole TCR clusters at a similarity ratio of 0.70",
+      "controls": "TCR-side redundancy; zero train/test cluster overlap in every fold",
+      "caveat": "**The primary protocol**, carrying the predeclared comparison. Maximum train/test similarity 0.696, and no test complex above 0.90 under any of the three sequence definitions"
     }
   ],
   "table2": [
@@ -87,6 +87,88 @@
       "p": "0.798",
       "n": 174,
       "interpretation": "secondary, unadjusted; no difference is detected where train/test similarity is unrestricted"
+    }
+  ],
+  "table3": [
+    {
+      "ablation": "TCR residues shuffled within each loop",
+      "key": "shuffle_tcr",
+      "delta": "+0.0503",
+      "ci": "[+0.0265, +0.0759]",
+      "p": "< 0.001",
+      "p_holm": "< 0.001",
+      "survives": "yes",
+      "n": 174
+    },
+    {
+      "ablation": "Germline CDR1/CDR2 tokens removed",
+      "key": "no_germline",
+      "delta": "+0.0461",
+      "ci": "[+0.0293, +0.0639]",
+      "p": "< 0.001",
+      "p_holm": "< 0.001",
+      "survives": "yes",
+      "n": 174
+    },
+    {
+      "ablation": "TCR residue identity masked",
+      "key": "no_tcr",
+      "delta": "+0.0337",
+      "ci": "[+0.0044, +0.0662]",
+      "p": "0.021",
+      "p_holm": "0.104",
+      "survives": "no",
+      "n": 174
+    },
+    {
+      "ablation": "MHC residues shuffled across positions",
+      "key": "shuffle_mhc",
+      "delta": "+0.0283",
+      "ci": "[+0.0103, +0.0458]",
+      "p": "0.002",
+      "p_holm": "0.014",
+      "survives": "yes",
+      "n": 174
+    },
+    {
+      "ablation": "MHC residue identity masked",
+      "key": "no_mhc",
+      "delta": "+0.0180",
+      "ci": "[+0.0008, +0.0346]",
+      "p": "0.040",
+      "p_holm": "0.160",
+      "survives": "no",
+      "n": 174
+    },
+    {
+      "ablation": "CDR3 + FR4 tokens removed",
+      "key": "no_cdr3",
+      "delta": "+0.0121",
+      "ci": "[−0.0044, +0.0293]",
+      "p": "0.161",
+      "p_holm": "0.483",
+      "survives": "no",
+      "n": 174
+    },
+    {
+      "ablation": "Cross-attention removed",
+      "key": "no_cross",
+      "delta": "−0.0008",
+      "ci": "[−0.0111, +0.0104]",
+      "p": "0.875",
+      "p_holm": "1.000",
+      "survives": "no",
+      "n": 174
+    },
+    {
+      "ablation": "Bilinear head replaced by dot product",
+      "key": "dot_head",
+      "delta": "−0.0039",
+      "ci": "[−0.0170, +0.0104]",
+      "p": "0.581",
+      "p_holm": "1.000",
+      "survives": "no",
+      "n": 174
     }
   ]
 }

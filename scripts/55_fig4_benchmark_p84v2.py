@@ -160,7 +160,10 @@ n_pw = len(pw_model)
 # ------------------------------------------------------------------ figure
 # explicit axes positions in inches: constrained layout collapses with equal-aspect scatters
 # and p-value text placed outside the forest axes
-FW, FH = PAGE_WIDTH_IN, 7.85
+# Two-column journal geometry: with the bottom row of panels moved to the Supporting
+# Information, the remaining four keep their sizes and positions relative to one another and
+# the canvas shortens by exactly the height that row occupied (2.05 in).
+FW, FH = PAGE_WIDTH_IN, 4.50
 fig = plt.figure(figsize=(FW, FH))
 def axin(l, b, w, h): return fig.add_axes([l / FW, b / FH, w / FW, h / FH])
 PANELS = {}
@@ -168,7 +171,7 @@ def letter(ax, lab, dx_in=None):     # registers the panel; style.panel_letters 
     PANELS.setdefault(lab, []).append(ax)
 
 # --- A ---------------------------------------------------------------------------------
-ax = axin(0.55, 5.65, 4.05, 1.85)
+ax = axin(0.58, 2.88, 6.52, 1.24)
 OFF = np.linspace(-0.30, 0.30, len(METHODS))
 for i, p in enumerate(PROTOS):
     for o, k in zip(OFF, METHODS):
@@ -196,11 +199,11 @@ ax.legend(handles=[Line2D([], [], marker="o", ls="", color=C[k], mec="white", me
                           label=KEY2LAB[k]) for k in METHODS],
           loc="lower left", ncol=5, frameon=False, fontsize=6, handletextpad=0.2, columnspacing=0.9,
           bbox_to_anchor=(0.0, -0.01))
-ax.set_title("Per-residue benchmark across protocols", fontsize=8, pad=3)
+ax.set_title("Per-residue benchmark across protocols", fontsize=8, pad=2)
 letter(ax, "A", 0.50)
 
 # --- B ---------------------------------------------------------------------------------
-ax = axin(5.25, 5.65, 1.85, 1.85)
+ax = axin(0.64, 0.56, 1.85, 1.58)
 cS = C["Struct-TCS"]
 for i, p in enumerate(PROTOS):
     r = perres[(p, "Struct-TCS")]
@@ -215,7 +218,7 @@ _bl = [perres[(p, "Struct-TCS")] for p in PROTOS]
 ax.set_xlim(-0.5, len(PROTOS) - 0.5); ax.set_ylim(min(-0.065, min(r["lo"] for r in _bl) - 0.01),
                                                max(0.105, max(r["hi"] for r in _bl) + 0.035))
 ax.set_ylabel(f"{MODEL_LABEL} − Struct-TCS\n(per-residue macro-AUPRC)", linespacing=1.2)
-ax.set_title("Paired difference vs Struct-TCS", fontsize=8, pad=3)
+ax.set_title("Paired difference vs Struct-TCS", fontsize=8, pad=2)
 letter(ax, "B", 0.62)
 
 # --- C / D -----------------------------------------------------------------------------
@@ -229,68 +232,28 @@ def scatter(ax, comp, ccol, clab, res, wins, lab_):
             f"pooled Δ = {signed(res['diff'], 4)}\n95% CI [{signed(res['lo'], 4)}, {signed(res['hi'], 4)}]\n"
             f"{pstr(res['p'])}", transform=ax.transAxes, ha="left", va="top", fontsize=6,
             color=TXT, linespacing=1.35)
-    ax.set_title(f"Pairwise, tcr70: vs {clab}", fontsize=8, pad=3)
+    ax.set_title(f"Pairwise, tcr70: vs {clab}", fontsize=8, pad=2)
     letter(ax, lab_, 0.62)
 
-scatter(axin(0.75, 2.50, 2.40, 2.40), pw_prior, C["pair"], "pair-frequency prior", pw_vs_prior, win_prior, "C")
-scatter(axin(4.45, 2.50, 2.40, 2.40), pw_teim, C["TEIM"], "TEIM-Res", pw_vs_teim, win_teim, "D")
+scatter(axin(3.13, 0.56, 1.58, 1.58), pw_prior, C["pair"], "pair-frequency prior", pw_vs_prior, win_prior, "C")
+scatter(axin(5.35, 0.56, 1.58, 1.58), pw_teim, C["TEIM"], "TEIM-Res", pw_vs_teim, win_teim, "D")
 
-# --- E ---------------------------------------------------------------------------------
-ax = axin(1.15, 0.45, 1.95, 1.40)
-ROWS = [("Struct-TCS", "per-residue\nvs Struct-TCS", C["Struct-TCS"]),
-        ("PosFreq", "per-residue\nvs position prior", C["PosFreq"]),
-        ("pair", "pairwise\nvs pair-frequency prior", C["pair"])]
-yy = np.arange(len(ROWS))[::-1]
-for (key, lab, col), y in zip(ROWS, yy):
-    for dy, res, mk in ((+0.16, macro_cx[key], "o"), (-0.16, macro[key], "s")):
-        ax.plot([res["lo"], res["hi"]], [y + dy, y + dy], color=col, lw=1.0, solid_capstyle="butt")
-        ax.plot(res["diff"], y + dy, mk, ms=4.3, zorder=3, **sig_marker(col, ci_excludes_zero(res["lo"], res["hi"])))
-        ax.text(1.0, y + dy, pstr(res["p"]), transform=ax.get_yaxis_transform(), ha="left",
-                va="center", fontsize=5.6, color=TXT)
-ax.axvline(0, ls="--", lw=0.8, color="0.4")
-ax.set_yticks(yy); ax.set_yticklabels([r[1] for r in ROWS], fontsize=6.2, linespacing=1.15)
-ax.set_ylim(-0.6, len(ROWS) + 0.15)
-ax.set_xlabel(f"{MODEL_LABEL} − comparator (macro-AUPRC)")
-ax.legend(handles=[Line2D([], [], marker="o", ls="", mfc="0.3", mec="0.3", ms=4, label="complex-macro (174)"),
-                   Line2D([], [], marker="s", ls="", mfc="0.3", mec="0.3", ms=4, label="cluster-macro (69)")],
-          loc="upper right", ncol=2, frameon=False, fontsize=5.6, handletextpad=0.2,
-          columnspacing=0.8, borderaxespad=0.1)
-ax.set_title("Cluster-macro sensitivity, tcr70", fontsize=8, pad=3)
-letter(ax, "E", 1.10)
-
-# --- F ---------------------------------------------------------------------------------
-ax = axin(4.90, 0.45, 1.70, 1.40)
-# row labels per author decision 9; the cutoff is a group header inside the axes
+# --- (former panel F) ----------------------------------------------------------------
+# Panels E and F were moved to the Supporting Information, where the same analyses are already
+# shown in full as Figures S5 (cluster-macro sensitivity) and S6 (the comparator subset, per
+# training seed). Nothing is lost: this figure no longer draws them, and the main text points at
+# S5 and S6 at the sentences that discuss them. The numbers below are still computed and still
+# cross-checked against stats_20k_seed42.tsv, because the validation printout reports them.
 FROWS = [("4p5A", "their_random", "single random split\n(comparator design)"),
          ("4p5A", "our_tcr70", "tcr70"),
          ("6A", "their_random", "single random split\n(comparator design)"),
          ("6A", "our_tcr70", "tcr70")]
-yy = np.array([3.4, 2.4, 1.0, 0.0])
 fvals = []
-for (tag, st, lab), y in zip(FROWS, yy):
+for tag, st, lab in FROWS:
     row = sub[tag].loc[st]
     _r20 = F20[(tag, st)]
-    d, lo, hi, p = _r20["diff"], _r20["lo"], _r20["hi"], _r20["p"]
-    fvals.append((tag, st, int(row.n_test), d, lo, hi, p, int(row.n_shared_with_comparator)))
-    ax.plot([lo, hi], [y, y], color=cS, lw=1.0, solid_capstyle="butt")
-    ax.plot(d, y, "o", ms=4.5, zorder=3, **sig_marker(cS, ci_excludes_zero(lo, hi)))
-    ax.text(1.0, y, pstr(p), transform=ax.get_yaxis_transform(), ha="left", va="center",
-            fontsize=5.6, color=TXT)
-ax.axvline(0, ls="--", lw=0.8, color="0.4")
-ax.set_yticks(yy)
-ax.set_yticklabels([f"{lab}, n = {v[2]}" for (_, _, lab), v in zip(FROWS, fvals)], fontsize=6.2,
-                   linespacing=1.15)
-ax.set_ylim(-1.0, 4.3)
-ax.set_xlim(min(-0.012, min(v[4] for v in fvals) - 0.008), max(0.115, max(v[5] for v in fvals) + 0.008))
-for yh, cut in ((3.95, "4.5 \u00c5 cutoff"), (1.55, "6 \u00c5 cutoff")):
-    ax.text(-0.04, yh, cut, transform=ax.get_yaxis_transform(), ha="right", va="center",
-            fontsize=6.4, color="0.1")
-ax.set_xlabel(f"{MODEL_LABEL} − Struct-TCS (per-residue macro-AUPRC)")
-ax.set_title("88 comparator structures:\nshared subset and cutoff only", fontsize=7.5, pad=3,
-             linespacing=1.15)
-ax.text(1.0, -0.72, f"clu70 cluster bootstrap, {N_BOOT:,} resamples", transform=ax.get_yaxis_transform(),
-        ha="right", va="center", fontsize=5.4, color="0.45")
-letter(ax, "F", 1.20)
+    fvals.append((tag, st, int(row.n_test), _r20["diff"], _r20["lo"], _r20["hi"], _r20["p"],
+                  int(row.n_shared_with_comparator)))
 
 panel_letters(fig, PANELS)          # one fixed offset for every figure (style.py)
 png, pdf = save_fig(fig, OUT_STEM)

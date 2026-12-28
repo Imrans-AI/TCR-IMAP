@@ -10,7 +10,11 @@ for caption text**; the draft legends in the review reports point here.
 - Statistics: "paired cluster bootstrap" means resampling the 69 TCR clusters (single linkage at an indel
   similarity ratio of 0.70) with replacement, pooling their complexes, and taking the mean paired difference; 95 %
   percentile confidence intervals; two-sided p floored at 1 / (number of resamples), reported as p < 0.001.
-- Numbering: main Figures 1–7; Supporting Figures S1–S9 follow task order, not yet citation order.
+- Numbering here is **asset** numbering, which is the file name of each figure, not the number it is printed
+  under. Figures have been promoted out of the Supporting Information and demoted into it, and each keeps its
+  asset name; the two builders do the display renumbering, and `scripts/58_verify_captions.py` reads the
+  mapping from them. Assets: main `Figure_1`–`Figure_7` and `Figure_8`; supporting `Figure_S1`–`Figure_S9`.
+  In the IEEE/JBHI version the article prints five figures and the Supporting Information twelve.
 
 ---
 
@@ -103,31 +107,27 @@ Statistics: (B) and (E) paired cluster bootstrap over 69 TCR clusters, 20,000 re
 
 ## Figure 4
 
+> Panels **E** and **F** were moved to the Supporting Information when the article went to two-column IEEE
+> geometry; the asset has carried four panels since. Their analyses are unchanged and are given in full in the
+> `Figure_S5` and `Figure_S6` sections below, which print as Supporting Figures S4 and S5. The figure was also
+> re-laid out to 7.2 x 4.5 in on 28 December 2026 (panel A to a full-width top row, B beside the two scatters,
+> squares 2.40 -> 1.58 in); no data, no axis range and no panel content changed.
+
 **Figure 4. TCR-IMAP against published comparators.** (A) Per-residue macro-AUPRC of TCR-IMAP, Struct-TCS, Seq-TCS,
-the within-fold position prior and nearest-neighbor (NN) transfer under five partitioning protocols, ordered by
-partitioning protocols, with the number of complexes evaluated (random 174, intersection (legacy) 30, allele 64,
-temporal 60, tcr70 174). The protocols are not ordered by strictness: they probe different distribution shifts on
-different subsets. Each protocol is annotated with the TCR-IMAP and Struct-TCS means: random 0.806 and 0.809,
-intersection (legacy) 0.800 and 0.730, allele
+the within-fold position prior and nearest-neighbor (NN) transfer under five partitioning protocols, with the number
+of complexes evaluated (random 174, intersection (legacy) 30, allele 64, temporal 60, tcr70 174). The protocols are
+not ordered by strictness: they probe different distribution shifts on different subsets. Each protocol is annotated
+with the TCR-IMAP and Struct-TCS means: random 0.806 and 0.809, intersection (legacy) 0.800 and 0.730, allele
 0.776 and 0.726, temporal 0.694 and 0.691, tcr70 0.728 and 0.697. (B) Paired difference TCR-IMAP − Struct-TCS per
-protocol with 95 % confidence intervals: random −0.0030 (p = 0.798), intersection (legacy) +0.0696 (p = 0.015), allele +0.0507
-(p = 0.001), temporal +0.0030 (p = 0.874) and tcr70, the predeclared primary comparison, +0.0312 [−0.0049, +0.0650]
-(p = 0.088), which is not significant. (C, D) Pairwise contact prediction under tcr70, one point per complex; dashed,
-identity line. (C) TCR-IMAP against the within-fold pair-frequency prior: TCR-IMAP higher on 112 of 174 complexes
-(64.4 %), pooled Δ = +0.0507 [+0.0215, +0.0841], p < 0.001. (D) TCR-IMAP against TEIM-Res: higher on 143 of 174
-(82.2 %), pooled Δ = +0.0873 [+0.0592, +0.1149], p < 0.001. (E) Cluster-macro sensitivity, tcr70: the three primary
-comparisons with complexes weighted equally (complex-macro, circles, n = 174; the predeclared weighting) and with the
-69 TCR clusters weighted equally (cluster-macro, squares). Per-residue vs Struct-TCS, p = 0.088 and p = 0.063;
-per-residue vs the position prior, p = 0.546 and p = 0.174; pairwise vs the pair-frequency prior, p < 0.001 and
-p = 0.001. The two weightings agree in every comparison. (F) The 88 structures shared with the comparator's dataset,
-at its 4.5 Å and 6 Å cutoffs, under a single random split of the comparator's design (n = 22 test complexes) and under
-tcr70 (n = 88). Only the structure subset and cutoff are shared; candidate positions, TCR representation, task pooling
-and validation differ, so this is not a reproduction of the comparator's own evaluation. Under tcr70, TCR-IMAP leads
-at both cutoffs (+0.1057 [+0.0705, +0.1357] and +0.0964 [+0.0684, +0.1235], both p < 0.001). Under the single random
-split the difference is not significant at 4.5 Å (+0.0269 [−0.0102, +0.0707], p = 0.171) and reverses at 6 Å
-(−0.0949 [−0.1335, −0.0517], p < 0.001). All per-residue models in A, B, E and F are selected on cluster-disjoint
-validation. Statistics: paired cluster bootstrap over the 69 TCR clusters, 20,000 resamples, seed 42, in every panel;
-filled markers, 95 % CI excludes zero.
+protocol with 95 % confidence intervals: random −0.0030 (p = 0.798), intersection (legacy) +0.0696 (p = 0.015), allele
++0.0507 (p = 0.001), temporal +0.0030 (p = 0.874) and tcr70, the predeclared primary comparison, +0.0312 [−0.0049,
++0.0650] (p = 0.088), which is not significant. (C, D) Pairwise contact prediction under tcr70, one point per complex;
+dashed, identity line. (C) TCR-IMAP against the within-fold pair-frequency prior: TCR-IMAP higher on 112 of 174
+complexes (64.4 %), pooled Δ = +0.0507 [+0.0215, +0.0841], p < 0.001. (D) TCR-IMAP against TEIM-Res: higher on 143 of
+174 (82.2 %), pooled Δ = +0.0873 [+0.0592, +0.1149], p < 0.001. The cluster-macro sensitivity analysis and the
+88-structure comparator subset, which earlier versions of this figure carried as panels E and F, are Supporting
+Figures S4 and S5. All per-residue models are selected on cluster-disjoint validation. Statistics: paired cluster
+bootstrap over the 69 TCR clusters, 20,000 resamples, seed 42, in every panel; filled markers, 95 % CI excludes zero.
 
 ---
 
@@ -219,6 +219,26 @@ simulation stability; it is descriptive and is not used to relate stability to p
 
 ---
 
+## Figure 8
+
+> Built 28 December 2026 by `scripts/73_fig5_ablation_column.py` and printed as **main-text Figure 5**. It is panel A
+> of `Figure_6` redrawn standalone at one column (3.5 x 2.75 in) so the article can carry it as a column float rather
+> than a page-width span; `Figure_6` is unchanged and keeps every panel in the Supporting Information. Same rows, same
+> order, same grouping, same values. The bar definition and the fill rule, which the page-width panel prints inside
+> the axes, are carried by the caption instead.
+
+**Figure 5. What the pairwise model uses: eight ablations under tcr70.** Change in pairwise macro-AUPRC when one input
+or architectural component is removed, as full − ablated against the full TCR-IMAP model at 0.3598, so that a positive
+value means removing the component lowered performance. Rows and their grouping follow Supporting Table S2. Bars are
+Bonferroni-simultaneous 99.375 % intervals across the eight tests; filled markers, the interval excludes zero, which
+for these eight rows coincides with Holm-adjusted p < 0.05. Raw and Holm-adjusted p values are given at the right of
+each row. An interval spanning zero is not evidence that the component, or the information the ablation removes, is
+unnecessary: with 174 complexes in 69 clusters and a correction across eight tests, an effect of the size of the three
+that survive could go undetected. Paired cluster bootstrap over the 69 TCR clusters, 20,000 resamples, seed 42;
+n = 174 complexes. The remaining panels are Supporting Figure S9B–D; every value is in Supporting Table S2.
+
+---
+
 ## Figure S1
 
 **Figure S1. Effect of adding the peptide sequence to TCR-IMAP: no detectable effect.** Difference in pairwise
@@ -267,6 +287,10 @@ only, and they are not used to relate flexibility, burial or hydrogen bonding to
 ---
 
 ## Figure S4
+
+> Printed as **main-text Figure 3** from the IEEE/JBHI version onward (promoted 24 December 2026, with the
+> figure re-laid out to 7.2 x 4.5 in). The asset keeps the name `Figure_S4.png`; the main-text builder carries
+> an expanded, self-contained wording of the caption below, with the same numbers.
 
 **Figure S4. Sensitivity of the per-residue benchmark to the validation split used for model selection.**
 (A) Per-residue macro-AUPRC of TCR-IMAP, Struct-TCS and Seq-TCS under each partitioning protocol, with early stopping
