@@ -9,14 +9,21 @@ message: >-
   concept DOI, 10.5281/zenodo.23940090, which always resolves to the most recent version.
 title: "TCR-IMAP: Homology-Controlled Prediction of TCR-MHC Interface Contact Maps from Sequence"
 doi: "10.5281/zenodo.23940090"
-date-released: "2026-11-04"
+date-released: "2026-12-28"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.23940090"
-    description: Concept DOI, all versions
+    description: >-
+      Concept DOI, all versions. This is the primary identifier above, so a citation made from
+      this file resolves to the latest version, as the manuscript's availability sentence does.
+  - type: doi
+    value: "10.5281/zenodo.25706226"
+    description: Version DOI, version 1.0.1, published 28 December 2026
   - type: doi
     value: "10.5281/zenodo.23940091"
-    description: Version DOI, this version
+    description: >-
+      Version DOI of the superseded first deposit, 4 November 2026. Still published and immutable;
+      it carries the earlier title and a seven-author list.
 abstract: >-
   TCR-IMAP predicts which residues of a T-cell receptor contact which residues of the MHC class I
   alpha1/alpha2 platform, from amino-acid sequence alone: two Transformer encoders represent the TCR
@@ -28,7 +35,7 @@ abstract: >-
   priors, paired per-complex metrics with a clustered bootstrap, comparator reimplementations with a
   deviation table, and a worked example that reproduces the reported pairwise results on a CPU.
 type: software
-version: 1.0.0-rc1
+version: 1.0.1
 repository-code: "https://github.com/Imrans-AI/TCR-IMAP"
 license:
   - MIT
@@ -125,7 +132,8 @@ references:
 # ---------------------------------------------------------------------------------------------
 #   licence scope: see LICENSING_DECISION_REQUIRED.md. Original code MIT; original derived
 #   data, documentation AND figures CC BY 4.0; third-party material keeps its own terms
-#   doi / identifiers: no archive record exists - do not invent or pre-reserve a DOI here
-#   date-released:  set to the actual deposit date on the day of deposit, not before
+#   doi / identifiers: SETTLED 28 December 2026 - the record is published; the concept DOI is the
+#                   primary identifier and both version DOIs are listed above
+#   date-released:  SETTLED - 2026-12-28, the publication date of version 1.0.1
 #   preferred-citation: add the manuscript once it has a journal, year and status
 #   orcid:          supply for both authors, or omit the field entirely

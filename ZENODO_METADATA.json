@@ -40,7 +40,7 @@
     "description": "<p>Frozen benchmark, partitioning protocols, baselines, stored predictions and analysis code accompanying the manuscript <em>TCR-IMAP: Homology-Controlled Prediction of TCR&ndash;MHC Interface Contact Maps from Sequence</em>.</p><p><strong>What TCR-IMAP does.</strong> It predicts which residues of a T-cell receptor contact which residues of the MHC class I &alpha;1/&alpha;2 platform, from amino-acid sequence alone: two Transformer encoders represent the TCR and MHC residues, cross-attention couples them, and a bilinear head returns a probability for every candidate residue pair. The archive ships the model together with the apparatus it was measured with: 174 curated TCR&ndash;peptide&ndash;MHC class I complexes, all with a human MHC class I heavy chain, collapsing to 69 TCR clusters at a similarity ratio of 0.70; contact labels and candidate masks over a 174 &times; 75 &times; 84 tensor holding 893,928 resolved residue pairs of which 5,281 (0.59&nbsp;%) are contacts at a 4.5&nbsp;&Aring; heavy-atom threshold, keyed by IMGT number together with insertion code; five partitioning protocols fixed before the reported results were produced, with a declared primary metric, protocol and comparison; within-fold pair-frequency priors; complete stored pairwise predictions for all five protocols; per-complex per-residue metrics; comparator reimplementations with a full provenance and deviation table; a training-size-matched control whose plan was committed before any downsampled model was trained; the authoritative identity-threshold sweep at 20,000 cluster-bootstrap resamples; and the molecular-dynamics analysis code with its twelve output tables.</p><p>A worked example reproduces the reported pairwise results from the stored arrays on a CPU in under a minute. Retraining is optional and needs a GPU.</p><p><strong>Scope and limitations.</strong> Paired &alpha;&beta; TCRs on human MHC class I, &alpha;1/&alpha;2 platform; receptors are human in 165 complexes, mouse in 8 and mixed chimpanzee/human &alpha; in 1. MHC class II, &gamma;&delta; receptors and non-human MHC are out of scope. The archive contains no sequence-to-input builder: applying the model outside the cohort requires an IMGT numbering step that is documented but not implemented. The predeclared primary comparison is unresolved at this sample size (+0.0312 [&minus;0.0049, +0.0650], p = 0.088) and is reported as it stands. The canonical-CDR-only sensitivity covers 14 comparisons but not that primary comparison, because the per-residue benchmark stores metrics rather than predictions and writes no checkpoint; no historical per-residue checkpoint or prediction array exists. Molecular-dynamics trajectories are not included. Source structures are from STCRDab and the Protein Data Bank. Four cleaned MD-input coordinate files (3VXS, 5YXN, 7N1F and 8EO8) are included; other source coordinates are referenced through retrieval instructions.</p><p><strong>Funding and acknowledgments.</strong> This work was supported by the National Key R&amp;D Program of China (2024YFA1306400). The computations were performed in part at Pengcheng Laboratory and the Center for High-Performance Computing, Shanghai Jiao Tong University.</p>",
     "access_right": "open",
     "license": "cc-by-4.0",
-    "version": "1.0.0-rc1",
+    "version": "1.0.1",
     "language": "eng",
     "keywords": [
       "T-cell receptor",
@@ -76,11 +76,11 @@
         "resource_type": "publication-article"
       }
     ],
-    "notes": "Published on Zenodo 4 November 2026. Concept DOI 10.5281/zenodo.23940090 always resolves to the most recent version; this version is 10.5281/zenodo.23940091. The MD trajectories are available from the corresponding author on reasonable request and are not in this archive.",
+    "notes": "First published on Zenodo 4 November 2026; version 1.0.1 published 28 December 2026. Concept DOI 10.5281/zenodo.23940090 always resolves to the most recent version; this version is 10.5281/zenodo.25706226, and the superseded first deposit remains published at 10.5281/zenodo.23940091. The MD trajectories are available from the corresponding author on reasonable request and are not in this archive.",
     "communities": [],
     "grants": [],
-    "doi": "10.5281/zenodo.23940091",
+    "doi": "10.5281/zenodo.25706226",
     "conceptdoi": "10.5281/zenodo.23940090",
-    "publication_date": "2026-11-04"
+    "publication_date": "2026-12-28"
   }
 }
